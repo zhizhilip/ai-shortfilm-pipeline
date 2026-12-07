@@ -1,0 +1,464 @@
+{
+  "source": "The Ledger",
+  "aspectRatio": "16:9",
+  "params": {
+    "maxSegmentSeconds": 30,
+    "minCutSeconds": 3,
+    "maxCutSeconds": 8,
+    "maxCuts": 4,
+    "maxOnScreen": 3,
+    "tolerance": 0.15
+  },
+  "episodes": [
+    {
+      "ep": 1,
+      "segments": [
+        {
+          "id": "E01-01",
+          "sceneIndex": 1,
+          "cuts": [
+            {
+              "beats": [
+                1,
+                2
+              ],
+              "seconds": 6,
+              "size": "medium",
+              "camera": "Tracking Shot",
+              "characters": [
+                "C01",
+                "C03"
+              ],
+              "props": [
+                "P01"
+              ],
+              "anchor": "赶路的人不敢停，也不敢回头",
+              "shot": "镜头从背后平稳跟随一名身形清瘦的年轻女子，她双臂把Old Wooden Case紧紧搂在胸前，沿泥泞街快步小跑，鞋底踏过积水溅起水花，背影渐渐被浓雾吞没；固定镜头远望，店门从浓雾里慢慢显出轮廓，柜台蹲着一个人影，缩成一小团深色剪影，烟锅一点红光在雾里明灭",
+              "lens": "35mm 广角，中景深",
+              "cameraPosition": "年轻女子 + 背后平视跟随 · 机位左前方 45°",
+              "composition": "中心构图",
+              "eyeline": "前方雾中",
+              "focus": "锁定年轻女子背影与怀中木匣",
+              "stability": "slight-shake",
+              "sfx": "远处梆子声闷闷响两下"
+            },
+            {
+              "beats": [
+                3,
+                5
+              ],
+              "seconds": 8,
+              "size": "wide",
+              "camera": "Static Shot",
+              "characters": [
+                "C03",
+                "C04"
+              ],
+              "props": [],
+              "anchor": "她先撞上的是人，不是墙",
+              "shot": "固定镜头，老掌柜从柜台站起身，一手拢在嘴边，扯着嗓子不急不躁地朝雾里的街上吆喝；镜头平稳跟随一名挑着货担的中年货郎，他气喘吁吁地沿湿滑门槛快步赶来，扁担随脚步上下颤动，边走边扬声招呼",
+              "lens": "35mm 广角，中景深",
+              "cameraPosition": "老掌柜 + 平视正侧面 · 机位右前方 45°",
+              "composition": "三分法",
+              "eyeline": "街上雾中",
+              "focus": "锁定老掌柜上半身",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                6,
+                7
+              ],
+              "seconds": 6,
+              "size": "medium",
+              "camera": "Static Shot",
+              "characters": [
+                "C03",
+                "C04"
+              ],
+              "props": [],
+              "anchor": "他指的不是路，是屋里",
+              "shot": "固定镜头，一名中年货郎挑着货担跨上店门，一名老掌柜顺势伸手搭住扁担，两人合力把货担缓缓放进店堂；固定镜头，老掌柜站在店堂入口，旱烟叼在嘴里没拿下来，面朝店内慢悠悠开口，语气干巴巴的",
+              "lens": "50mm 标准，中景深",
+              "cameraPosition": "双人 + 平视侧面 · 机位正前方",
+              "composition": "三分法",
+              "eyeline": "脚下的货担",
+              "focus": "锁定两人交接货担的手",
+              "stability": "stable",
+              "sfx": "货筐落地，小铜铃轻响一声"
+            }
+          ],
+          "blocking": "开场只有年轻女子一人：她在画面中央偏右，背对镜头沿石板街向前跑，前方约三十步外是还没露出雾的店门。老店工在店门尽头的柜台，后来的男人随后从门槛远端赶来，两人不在同一画面。",
+          "soundscape": "雾里石板街上急促的脚步踩着积水，檐水轻拍店门木桩，远处梆子敲了两下，随后门槛上货筐晃动的声响由远及近；货筐落进店堂时吱嘎作响，小铜铃轻轻一响，木头闷声相碰，湿门槛上传来缓慢小心的脚步声",
+          "music": "极慢速度的低音弦乐持续音，几乎贴着寂静",
+          "h3Prompt": "Create a 20-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–6.00s. In thick opening fog, a young woman runs along a muddy streetside path, hanging shop signs and puddles at her feet, an old leather suitcase hugged tight against her chest; a tracking shot follows her from behind, the door not yet in sight as the fog swallows her silhouette. In an extreme wide view, the run ends and the wooden door finally emerges from the fog, the old shopkeeper squatting at the counter of the shop as a faint silhouette with his pipe ember glowing through the mist; static camera as distant watchman clappers knock, muffled by the fog.\n6.00–14.00s. In a close view, the shopkeeper stands at the counter with one hand cupped to his mouth, static camera, and the weathered old shopman with a loud, coarse, unhurried voice (S1) calls toward the street: \"The shop opens at dawn. Mind the step, the stone is wet.\" A tracking shot follows the middle-aged peddler with a bright, breathless voice (S2) hurrying along the doorstep under a loaded shoulder pole, shouting: \"Wait for Pell! Rushing through this fog, you lose half your breath.\"\n14.00–20.00s. The counter edge view holds as the middle-aged peddler steps aboard with his loaded shoulder pole and the old shopkeeper lends a hand, the two of them setting the load down into the back room together; static camera as the baskets settle. On board, the shopkeeper stands by the back room entrance facing into the back room, pipe still in his teeth; static camera as the weathered old shopman with a coarse, dry-humored voice (S1) says toward the inside: \"Pell, your rent is worth more than your talk.\"\n\nSound: Rapid running footsteps splash along a wet streetside path through fog-damped silence, wind sighs softly along the eaves. The brass bell knock twice in the far distance, muffled by the fog, over fog-damped silence and the soft hiss of rain along the eaves. Fog-damped silence holds over the soft hiss of rain along the eaves; the coarse unhurried call carries dry and close across the street. Rattling baskets and hurried footsteps thud along the wet doorstep through fog-damped silence, rain ticking off the eaves. Baskets creak softly as the load settles onto the back room floor with a light chime of small brass bells, wood knocks gently. Slow careful footsteps creak along the wet doorstep, and the door creaks softly on its hinge under fog-damped quiet.\nMusic: Sustained low strings at a very slow tempo, barely above silence."
+        },
+        {
+          "id": "E01-02",
+          "sceneIndex": 1,
+          "cuts": [
+            {
+              "beats": [
+                8,
+                9
+              ],
+              "seconds": 8,
+              "size": "close",
+              "camera": "Push In",
+              "characters": [
+                "C04",
+                "C01"
+              ],
+              "props": [
+                "P01"
+              ],
+              "anchor": "她在藏东西，肩膀先出卖了她",
+              "shot": "固定镜头，中年货郎坐在长凳上，一手拍着身边的货筐，嘴角向两侧提起、眼周挤出一圈细纹地回话；镜头小幅缓推，一名身形清瘦的年轻女子最后一个踏上湿滑的门槛，Old Wooden Case抱在怀里，推近到她攥着箱沿、用力到发白的指节",
+              "lens": "50mm 标准，中浅景深",
+              "cameraPosition": "中年货郎 + 平视正面 · 机位右后方 45°",
+              "composition": "三分法",
+              "eyeline": "店堂入口的老掌柜",
+              "focus": "锁定中年货郎上半身",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                10,
+                11
+              ],
+              "seconds": 8,
+              "size": "medium",
+              "camera": "Static Shot",
+              "characters": [
+                "C01",
+                "C03"
+              ],
+              "props": [
+                "P01"
+              ],
+              "anchor": "让路是假，留人是真",
+              "shot": "固定镜头，老掌柜低头一圈圈盘着麻绳，眼皮都没抬，随口撂下一句；旁边抱着木匣的年轻女子站着没动；镜头小幅缓推，年轻女子双臂把木匣又收紧一些，下巴微抬，声音很轻却不留商量地回答",
+              "lens": "50mm 标准，中景深",
+              "cameraPosition": "双人 + 平视侧面 · 机位左前方 45°",
+              "composition": "三分法",
+              "eyeline": "老掌柜看麻绳，年轻女子看老掌柜",
+              "focus": "锁定老掌柜手中的麻绳",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                12,
+                13
+              ],
+              "seconds": 6,
+              "size": "wide",
+              "camera": "Static Shot",
+              "characters": [
+                "C03"
+              ],
+              "props": [],
+              "anchor": "柜台上的人比雾更难看清",
+              "shot": "固定镜头，老掌柜看了她一眼没有说话，转身把门板拖进店；镜头缓缓拉开，老掌柜把掸子往街上一点，扬声招呼坐稳，店门朝街缓缓推开，店门的灯笼慢慢隐进雾里",
+              "lens": "35mm 广角，中景深",
+              "cameraPosition": "柜台 + 平视侧面 · 机位右前方 45°",
+              "composition": "对角线构图",
+              "eyeline": "老掌柜先看年轻女子，再看门槛",
+              "focus": "锁定老掌柜",
+              "stability": "stable"
+            }
+          ],
+          "blocking": "开场在店门边：后来的男人挑着货担在画面左侧踏进店，老店工在右侧伸手去接担子，两人相距约一步，都面朝店堂入口。年轻女子此时还在街上，最后一镜才上门槛。",
+          "soundscape": "货筐落进店堂时吱嘎作响，小铜铃轻轻一响，木头闷声相碰，湿门槛上传来缓慢小心的脚步声；麻绳纤维擦过店门，掸子点地一声闷响后沉沉一撑，门槛木板被拖进店",
+          "music": "稀疏的低音弦乐慢速淡入，几拍后又淡出",
+          "h3Prompt": "Create a 22-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–8.00s. Seated in the back room beside his baskets, the grinning peddler pats them, and the middle-aged peddler with a bright, boastful voice (S2) laughs back over a static camera: \"Damn right. My living is worth more than my pride.\" A young woman in a plain qipao steps onto the wet doorstep with an old leather suitcase hugged to her chest, and a slow push in with small amplitude closes on her whitened knuckles around the case edge.\n8.00–16.00s. Holding the two-figure composition near the counter, the old shopkeeper keeps coiling rope without lifting his eyes; static camera as the weathered old shopman with a flat, indifferent voice (S1) mutters: \"Heavy case? Set it on the counter. If it falls, I will not pick it up.\" In close framing, the young woman tightens both arms around the suitcase, a gentle push in with small amplitude, and the quiet young woman with a soft but unyielding voice (S2) answers: \"No need. It stays with me.\"\n16.00–22.00s. The old shopkeeper gives her one brief glance without a word, then pulls the doorstep aboard; static camera. A slow pull out opens across the dark water as (S1) plants the pole and calls: \"Come in. Wipe your feet.\" — the shop slides forward and the door lantern dissolves into fog.\n\nSound: Basket straps rustle under the patting hand, wood knocks gently, and the wall rocks in a slow gentle rhythm. Slow careful footsteps creak along the wet doorstep, water lapping softly against the doorposts below. Rope fibers rasp over the counter edge, the bamboo pole knocks once and dips with a heavy push, and the doorstep planks are dragged aboard. Rope fibers rasp faintly over the counter edge while the soft unyielding reply falls into a lull, water sliding under the wall. The doorstep planks are dragged aboard in one pull, the bamboo pole knocking once as it dips into the street. The bamboo pole plants hard and dips with a heavy push, the wall slides forward, and water folds away from the counter into the fog.\nMusic: Sparse low strings at a slow tempo fade in for a few seconds and out again."
+        },
+        {
+          "id": "E01-03",
+          "sceneIndex": 2,
+          "cuts": [
+            {
+              "beats": [
+                1,
+                2
+              ],
+              "seconds": 8,
+              "size": "medium",
+              "camera": "Static Shot",
+              "characters": [
+                "C02",
+                "C04"
+              ],
+              "props": [],
+              "anchor": "先到的人先看，后来的人先笑",
+              "shot": "固定镜头，昏暗的店堂随水轻轻摇晃，货担占去半条长凳，一名身形高瘦的男子靠着墙坐着，右手揣在口袋里一动不动；固定镜头，中年货郎嘴角提起、眼周挤出细纹，朝过道探过身，自来熟地搭话",
+              "lens": "24mm 广角，深景深",
+              "cameraPosition": "店堂 + 平视正面 · 机位左后方 45°",
+              "composition": "对称构图",
+              "eyeline": "长大衣男子望着门外",
+              "focus": "锁定长大衣男子",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                3,
+                4
+              ],
+              "seconds": 8,
+              "size": "close",
+              "camera": "Static Shot",
+              "characters": [
+                "C01",
+                "C04"
+              ],
+              "props": [
+                "P01"
+              ],
+              "anchor": "他认出她了",
+              "shot": "镜头平稳跟随年轻女子穿过店堂，她没有接话，径直走到离所有人最远的角落坐下，把木匣搁在膝上，双臂环住；固定镜头，中年货郎从长凳上半欠起身，脸颊堆起、眼尾弯下，眼睛却在打量对面，追着又问一句",
+              "lens": "35mm 广角，中景深",
+              "cameraPosition": "年轻女子 + 侧面平视跟随 · 机位右后方 45°",
+              "composition": "引导线构图",
+              "eyeline": "店角的空位",
+              "focus": "锁定年轻女子和怀中木匣",
+              "stability": "slight-shake"
+            },
+            {
+              "beats": [
+                5,
+                6
+              ],
+              "seconds": 8,
+              "size": "medium",
+              "camera": "Push In",
+              "characters": [
+                "C01",
+                "C04"
+              ],
+              "props": [
+                "P01"
+              ],
+              "anchor": "她的手比脸先躲",
+              "shot": "固定镜头，年轻女子垂着眼没有抬头，双臂仍环着膝上的木匣，语气平淡地回绝；镜头小幅缓推，中年货郎笑得更开，一边说一边把手伸向年轻女子膝上的木匣，画面随之收紧",
+              "lens": "85mm 长焦，浅景深",
+              "cameraPosition": "年轻女子 + 平视正面 · 机位左前方 45°",
+              "composition": "中心构图",
+              "eyeline": "膝上的木匣",
+              "focus": "锁定年轻女子面部",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                7,
+                8
+              ],
+              "seconds": 6,
+              "size": "close",
+              "camera": "Static Shot",
+              "characters": [
+                "C01",
+                "C04"
+              ],
+              "props": [
+                "P01"
+              ],
+              "anchor": "绕路是为了靠近",
+              "shot": "固定镜头，一只手猛地按住木匣箱盖，把锁扣压在指下，又快又重；画面边缘另一只伸过来的手僵住；固定镜头，满店的闲谈声一下停了，中年货郎的手僵在半空，嘴角的弧度停在半空",
+              "lens": "100mm 微距，极浅景深",
+              "cameraPosition": "箱盖 + 俯视 30° · 机位右前方 45°",
+              "composition": "中心构图",
+              "eyeline": "不露脸",
+              "focus": "锁定按在箱盖上的手",
+              "stability": "stable",
+              "sfx": "手掌拍在皮面上的一声闷响"
+            }
+          ],
+          "blocking": "昏暗店堂里：沉默男子在画面左侧靠墙坐，右手揣在大衣口袋里；后来的男人坐在右侧，货担占了半条长凳，两人相隔约一臂。门框在画面深处，年轻女子从那里进来。",
+          "soundscape": "店门随水缓慢吱呀，铺底下水流滑过，货担绳索窸窣，甲板上轻轻的脚步声后长凳一响；长凳被起身带得一刮，窄店堂里衣料窸窣，店门继续在流水上缓缓吱呀；手掌拍在皮面上的清脆一声划破店堂，随即一片寂静，柜台掸子一下下入水、滴水",
+          "music": "",
+          "h3Prompt": "Create a 30-second 4-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–8.00s. The dim back room holds: goods baskets hog half a bench while the tall man leans against the wall, right hand buried in his pocket, completely still; static camera as the back room rocks gently. The grinning peddler leans toward the aisle, static camera, and the middle-aged peddler with a bright, over-familiar voice (S1) asks: \"First time in this shop, miss? I can always tell.\"\n8.00–16.00s. A tracking shot follows the young woman crossing to the farthest corner seat without answering, settling the old leather suitcase on her knees and folding both arms around it. The close framing holds on the peddler half risen from his bench; static camera as the peddler with a warm, pushy voice (S1) presses: \"Kin waiting in town, or a lodging house? Pell knows every door.\"\n16.00–24.00s. In a reverse close-up, the young woman keeps her eyes lowered over a static camera, and the quiet young woman with a flat, guarded voice (S2) replies: \"Just let me pass. No trouble, please.\" His hand starts toward the suitcase on her knees while a slow push in with small amplitude tightens the frame, and (S1) the corners of his mouth pull wider: \"Hey, no formality indoors. Give me the case, it rides steady on the shelf.\"\n24.00–30.00s. An insert lands hard: the young woman's hand slams down on the suitcase lid, pinning the brass clasp under her fingers — fast and hard; static camera on the impact. The back room chatter dies, the peddler's reaching hand hangs frozen mid-air and the corners of his mouth stop mid-pull; static camera.\n\nSound: The wall creaks in a slow rhythm over water sliding beneath the boards, basket straps rustle once. The wall creaks in a slow rhythm over water sliding beneath the boards; the over-familiar voice sits close and bright above it. Footsteps knock softly across the floor before a bench creaks under the settling suitcase and her weight. A bench scrapes as he rises, clothes rustle in the narrow back room, and the wall keeps its slow creak over passing water. Clothes rustle faintly in the narrow back room, the wall keeps its slow creak over passing water. Clothes rustle as the reaching hand crosses the aisle, the wall keeps its slow creak over passing water. A flat sharp slap of palm on leather cuts through the back room followed by a sudden hush. A sudden hush holds after the slap; the bamboo pole dips and drips in a steady cycle at the counter.\nMusic: "
+        },
+        {
+          "id": "E01-04",
+          "sceneIndex": 2,
+          "cuts": [
+            {
+              "beats": [
+                9,
+                10
+              ],
+              "seconds": 7,
+              "size": "medium",
+              "camera": "Static Shot",
+              "characters": [
+                "C03",
+                "C04"
+              ],
+              "props": [],
+              "anchor": "碰出来的声音比说话更响",
+              "shot": "固定镜头，从门框望向柜台，老掌柜手里的掸子不停，头也不回，不紧不慢地撂下一句规矩；固定镜头，中年货郎讪讪地把手缩回来，点了两下头，挤着赔笑嘟囔",
+              "lens": "35mm 广角，深景深",
+              "cameraPosition": "门框 + 平视望向柜台 · 机位正前方",
+              "composition": "框架构图",
+              "eyeline": "前方街口",
+              "focus": "锁定柜台掸柜台的老掌柜",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                11,
+                12
+              ],
+              "seconds": 7,
+              "size": "extreme-wide",
+              "camera": "Static Shot",
+              "characters": [
+                "C04"
+              ],
+              "props": [],
+              "anchor": "屋外的雾里有人听见了",
+              "shot": "固定镜头远望街心，雾贴着水面走，小铺只是一道暗影，柜台掸柜台的身影一动不动，店堂里一个坐不住的身影在张望；固定镜头，中年货郎坐不住，左右张望了一圈，扭头朝柜台没话找话地喊",
+              "lens": "24mm 广角，深景深",
+              "cameraPosition": "街口 + 平视远眺 · 机位左后方 45°",
+              "composition": "三分法",
+              "eyeline": "中年货郎四处张望",
+              "focus": "锁定街心的小铺",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                13,
+                14
+              ],
+              "seconds": 8,
+              "size": "medium",
+              "camera": "Static Shot",
+              "characters": [
+                "C03",
+                "C02",
+                "C04"
+              ],
+              "props": [],
+              "anchor": "他一直在，只是没出声",
+              "shot": "固定镜头对着柜台，老掌柜背对镜头，掸子一起一落没有停，头也不回，稳稳地答了一句；固定镜头，中年货郎转向身形高瘦的男子，嘴角堆起、声音放软试探着问，对方的目光仍落在门框外的雾里",
+              "lens": "35mm 广角，中景深",
+              "cameraPosition": "老掌柜 + 背后平视 · 机位右后方 45°",
+              "composition": "中心构图",
+              "eyeline": "前方街口",
+              "focus": "锁定老掌柜背影",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                15,
+                16
+              ],
+              "seconds": 7,
+              "size": "close",
+              "camera": "Static Shot",
+              "characters": [
+                "C02",
+                "C04"
+              ],
+              "props": [],
+              "anchor": "两个老熟人对上了眼",
+              "shot": "固定镜头，长大衣男子极轻地点了一下头，眼睛始终没离开门外的雾；固定镜头，中年货郎冲满店的人夸张地耸了耸肩，两手一摊，自讨没趣地叹气",
+              "lens": "85mm 长焦，浅景深",
+              "cameraPosition": "长大衣男子 + 平视正侧面 · 机位左前方 45°",
+              "composition": "三分法",
+              "eyeline": "门框外的雾",
+              "focus": "锁定长大衣男子的眼睛",
+              "stability": "stable"
+            }
+          ],
+          "blocking": "年轻女子在画面右侧坐着，木匣在膝上；后来的男人在左侧，手悬在木匣上方约一掌处；老店工在画面深处门框外的柜台，背对店堂掸柜台。",
+          "soundscape": "手掌拍在皮面上的清脆一声划破店堂，随即一片寂静，柜台掸子一下下入水、滴水；掸子缓慢均匀地入水出水，雾里闷住的涟漪沿店门散开，货郎挪动身子时货担绳子吱的一声；店门在缓慢的起伏里低低作响，耸肩时一声短促的出气，柜台传来一声干笑，铺底的水一下一下耐心地敲着",
+          "music": "",
+          "h3Prompt": "Create a 29-second 4-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–7.00s. The view reaches through the opening toward the counter, static camera, and the weathered old shopman with a slow, even voice (S1) says without stopping his pole work: \"Rule in this shop: no asking where you are from, no touching luggage.\" The peddler pulls his hand back and counters his head twice over a static camera, and the peddler with a deflated, placating voice (S2) mutters: \"Yes, yes, Pell talks too much, too much.\"\n7.00–14.00s. The mid-street view holds: fog hugging the street into one gray sheet, the shop a dark sliver, the shopkeeper a still vertical figure at the counter; static camera while the peddler's restless silhouette stirs in the back room. Static camera inside the back room as the peddler with a fidgety, talk-filling voice (S1) calls toward the counter: \"Silas, this fog is wicked today. Will the delivery get through?\"\n14.00–22.00s. At the counter, without turning, over a static camera with the pole rising and falling, the weathered old shopman with an unhurried, granite-steady voice (S2) answers: \"Forty years in this shop. There is no order I have not filled.\" Keeping the back room composition, the peddler turns to the tall man; static camera, and the peddler with a probing, cheerful voice (S1) tries: \"This gentleman is a stranger. Off to the county town too?\"\n22.00–29.00s. In close framing, the tall man gives a single faint nod, eyes never leaving the fog; static camera. The peddler shrugs theatrically to the whole back room, static camera, and the same cheerful voice (S1) sighs: \"Fine. A shop full of mutes, and I am the only one with a mouth.\"\n\nSound: The bamboo pole dips and drips in a steady cycle at the counter while the level voice carries evenly through the hush. The hush holds; a low placating mutter barely lifts over water dripping from the raised pole at the counter. The pole enters and leaves the street in slow even strokes, fog-muffled ripples spread along the wall. The pole enters and leaves the street in slow even strokes, fog-muffled ripples spread along the wall; the fidgety voice carries small and bright across the street. The pole rises and falls in slow steady strokes as the granite-steady answer rolls once across the street. The wall groans softly on a slow swell; the probing voice fades into one dry laugh from the counter over water knocking in a steady patient rhythm. The wall groans softly on a slow swell over water knocking in a steady patient rhythm; the nod passes without a sound. A short huff of breath accompanies the shrug over the wall's slow groan on a gentle swell.\nMusic: "
+        },
+        {
+          "id": "E01-05",
+          "sceneIndex": 2,
+          "cuts": [
+            {
+              "beats": [
+                17,
+                18
+              ],
+              "seconds": 6,
+              "size": "wide",
+              "camera": "Static Shot",
+              "characters": [
+                "C03",
+                "C02"
+              ],
+              "props": [],
+              "anchor": "各走各的，谁也没先回头",
+              "shot": "固定镜头，从店堂里望向柜台，老掌柜的背影轻轻一抖，鼻腔里一声短促的气音，没有回头，铺底的水声一下一下；镜头小幅缓推，从胸口高度推向胸前的口袋，布料随着藏在里面的手攥紧而绷了一下",
+              "lens": "35mm 广角，深景深",
+              "cameraPosition": "店内 + 平视望向柜台 · 机位右前方 45°",
+              "composition": "框架构图",
+              "eyeline": "前方街口",
+              "focus": "锁定老掌柜背影",
+              "stability": "stable"
+            },
+            {
+              "beats": [
+                19,
+                20
+              ],
+              "seconds": 6,
+              "size": "close",
+              "camera": "Static Shot",
+              "characters": [
+                "C02",
+                "C01",
+                "C04"
+              ],
+              "props": [],
+              "anchor": "剩下的人收拾剩下的东西",
+              "shot": "固定镜头，长大衣男子半张脸隐在阴影里，嘴唇几乎不动，压低声音音量低到只剩气声；固定镜头，店堂里三个人都一动不动，雾深处闷闷传来一声汽笛，谁也没有接话",
+              "lens": "85mm 长焦，浅景深",
+              "cameraPosition": "长大衣男子 + 平视正侧面 · 机位正前方",
+              "composition": "三分法",
+              "eyeline": "门外的雾",
+              "focus": "锁定长大衣男子嘴唇",
+              "stability": "stable",
+              "sfx": "雾深处一声闷闷的汽笛"
+            },
+            {
+              "beats": [
+                21,
+                22
+              ],
+              "seconds": 8,
+              "size": "extreme-close",
+              "camera": "Push In",
+              "characters": [
+                "C01"
+              ],
+              "props": [
+                "P01"
+              ],
+              "anchor": "故事收在账里，不在人嘴里",
+              "shot": "镜头小幅缓推，贴近木匣上泛着绿锈的锁扣，年轻女子的双臂紧紧环着箱沿，雾从边缘漫进画面，她始终没有开口；固定镜头，锁扣闪了一下光，远处虚掉的背景里店门的灯缩成豆大的一点黄光，随即熄灭，锁扣的暗光成了画面里最后的亮点",
+              "lens": "100mm 微距，极浅景深",
+              "cameraPosition": "木匣锁扣 + 平视 · 机位左后方 45°",
+              "composition": "中心构图",
+              "eyeline": "年轻女子低头看着木匣",
+              "focus": "锁定锁扣",
+              "stability": "stable",
+              "lighting": "远处一点暖黄灯光熄灭后只剩锁扣的冷光"
+            }
+          ],
+          "blocking": "店堂里：后来的男人在画面右侧转身面向左侧的沉默男子，两人相距约一臂；沉默男子靠墙坐，脸朝门框外的雾，右手在大衣口袋里。老店工在画面深处的柜台。",
+          "soundscape": "店门在缓慢的起伏里低低作响，耸肩时一声短促的出气，柜台传来一声干笑，铺底的水一下一下耐心地敲着；攥紧的手让大衣布料轻轻一响，铺底下流水低低地涌过，远处一声闷住的汽笛在雾里滚过；渐弱的汽笛回声下流水滑过铺底，收紧的手臂让皮面轻轻作响，远处的灯熄灭时店堂一片寂静",
+          "music": "一个持续的低音大提琴长音，速度很慢，结束前淡出；稀疏的低音弦乐和一个轻柔的钢琴单音，慢速，随灯灭逐渐归于无声",
+          "h3Prompt": "Create a 20-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–6.00s. From inside the back room, the old shopkeeper's back shakes once with a short laugh he does not turn around for; static camera while water ticks under the wall in a slow rhythm. Holding the framing, the fabric over his chest pocket tightens as the hidden right hand clenches once; a slow push in with small amplitude from chest height toward the pocket.\n6.00–12.00s. His face half in shadow, lips barely moving, and the tall man with a low, restrained voice (S1) murmurs almost to himself: \"This street will not be quiet tonight.\" static camera. In the hushed back room, a muffled steam whistle sounds once deep in the fog off screen and no one answers it; static camera on the stillness.\n12.00–20.00s. The extreme close framing holds on the green-tarnished brass clasp, the young woman's arms wrapped around the case edge; a slow push in with small amplitude as fog creeps across the frame, and the young woman with a cold, steady voice (S1) says in an off-screen voiceover: \"Nobody touches it. In the county town, it speaks for me.\" while her lips remain completely closed. The clasp glints once, and in the blurred distance the door lantern shrinks to a bean of yellow light and dies; static camera, leaving the dull glint as the last bright point in the frame.\n\nSound: One dry laugh shakes the counter once over water ticking under the wall in a slow rhythm. Fabric creaks faintly under the clenching hand, water passes below in a low wash. Water passes below in a low wash; the murmured line barely lifts above it. A distant muffled steam whistle rolls once through the fog, then the back room holds its hush. Water slides under the wall beneath the fading whistle's echo, leather creaks under tightening arms, and the back room holds its hush. Water slides under the wall as the last echo thins, and the back room holds its hush when the distant light dies.\nMusic: A single sustained low cello tone at a very slow tempo, fading before the end. Sparse low strings and a single soft piano note at a slow tempo, thinning to silence as the light dies."
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "world": "1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光"
+  }
+}

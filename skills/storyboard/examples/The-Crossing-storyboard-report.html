@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ledger · 分镜（第 1 集）</title>
+<style>
+:root{
+  --paper:#eceded; --panel:#f5f6f5; --side:#e4e6e3; --ink:#191d21; --ink-2:#5b636a; --ink-3:#8c9298;
+  --rule:#d2d5d0; --rule-2:#c2c6bf; --seal:#8a3324; --seal-2:#c56a4e; --seal-soft:#8a332412; --ok:#3d6b4f;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.page{max-width:1600px;margin:0 auto;padding:24px 32px 90px}
+h1,h2,h3{margin:0;font-weight:400}
+
+.hd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.hd h1{font:400 28px/1.1 var(--serif);letter-spacing:.06em}
+.hd .sub{font-size:13px;color:var(--ink-2)}
+.hd .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.gatepill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--sans);border-radius:99px;padding:6px 12px}
+.gatepill.pass{color:var(--ok);border:1px solid var(--ok)}
+.gatepill.fail{color:var(--seal);border:1px solid var(--seal);background:var(--seal-soft)}
+.expo{font:500 11px/1 var(--sans);color:var(--ink-2);background:var(--panel);
+  border:1px solid var(--rule-2);border-radius:2px;padding:7px 11px;cursor:pointer;transition:.15s}
+.expo:hover{border-color:var(--seal);color:var(--seal)}
+.expo:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 6px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:2px;padding:11px 14px 9px}
+.kpi .l{font:500 10px/1 var(--sans);letter-spacing:.18em;color:var(--ink-3)}
+.kpi .v{font:400 28px/1.15 var(--serif);margin-top:5px}
+.kpi .v small{font:400 14px var(--serif);color:var(--ink-2)}
+.kpi .d{font-size:11px;color:var(--ink-2);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi.accent{border-top:2px solid var(--seal)}
+.galert{margin:14px 0 0;border:1px solid var(--seal);background:var(--seal-soft);border-radius:2px;
+  padding:10px 14px;font-size:13px}
+.galert b{color:var(--seal)}
+.galert span{display:block;font-size:12px;color:var(--ink-2)}
+
+section.top-sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule-2);padding-bottom:8px;margin-bottom:16px}
+.sec-h .no{font:500 12px/1 var(--mono);color:var(--seal)}
+.sec-h h2{font:400 20px/1.2 var(--serif);letter-spacing:.05em}
+.sec-h .note{margin-left:auto;font-size:12px;color:var(--ink-3)}
+
+/* 02 segment cards */
+.ep{background:var(--panel);border:1px solid var(--rule);border-radius:2px;padding:18px 22px;margin-bottom:16px}
+.ep-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule-2);padding-bottom:10px;margin-bottom:14px}
+.ep-dir{font-size:12px;line-height:1.7;color:var(--ink-2);background:var(--paper);border-left:2px solid var(--rule-2);padding:6px 10px;margin:0 0 14px;border-radius:0 6px 6px 0}
+.ep-n{font:400 22px/1 var(--serif);letter-spacing:.04em;color:var(--seal)}
+.ep-est{font-size:12.5px;color:var(--ink-2)}
+.shots{position:relative}
+.shots.clip{max-height:760px;overflow:hidden}
+.shots.clip::after{content:'';position:absolute;left:0;right:0;bottom:0;height:80px;
+  background:linear-gradient(180deg,transparent,var(--panel));pointer-events:none}
+.shmore{display:block;width:100%;margin-top:8px;font:500 11.5px/1 var(--sans);letter-spacing:.06em;
+  color:var(--ink-2);background:var(--paper);border:1px solid var(--rule-2);border-radius:2px;
+  padding:7px 0;cursor:pointer;transition:.15s}
+.shmore:hover{border-color:var(--seal);color:var(--seal)}
+.shmore:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.seggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media(max-width:1100px){.seggrid{grid-template-columns:minmax(0,1fr)}}
+.segcard{background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.seg-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.seg-h b{font:500 14px/1 var(--mono);color:var(--seal)}
+.sec-badge{font:500 11px/1 var(--mono);border:1px solid var(--seal);color:var(--seal);border-radius:99px;padding:2px 8px}
+.beatsref{margin-left:auto;font-size:10.5px;color:var(--ink-3)}
+.ppanel{border:1px solid var(--rule);border-radius:2px;background:var(--panel);margin-top:7px}
+.pp-h{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--rule)}
+.pp{display:none;margin:0;padding:9px 12px;font:400 12px/1.8 var(--sans);color:var(--ink);
+  white-space:pre-wrap;word-break:break-word;max-height:400px;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--rule-2) transparent}
+.pp.on{display:block}
+.pp::-webkit-scrollbar{width:6px}
+.pp::-webkit-scrollbar-thumb{background:var(--rule-2);border-radius:3px}
+.cuts{margin:0;padding:0;list-style:none}
+.cut{padding:7px 0;border-bottom:1px solid var(--rule)}
+.cut:first-child{padding-top:11px}
+.cut:last-child{border-bottom:0}
+.cut-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cut-h b{font:500 12px/1 var(--mono);color:var(--seal)}
+.cut-t{font:500 10.5px/1.6 var(--mono);color:var(--ink-3)}
+.cut-sc{font-size:11.5px;color:var(--ink-2)}
+.cut-h .copy{margin-left:auto;opacity:0;transition:.15s}
+.cut:hover .copy{opacity:1}
+.cut p{margin:3px 0 0;font-size:12px;line-height:1.6}
+.sact{color:var(--ink-2)}
+.sline{font-family:var(--serif)}
+.sline b{font-weight:500;margin-right:6px;color:var(--seal)}
+.chip{font:400 10.5px/1.6 var(--mono);border:1px solid var(--rule-2);border-radius:2px;
+  padding:0 6px;background:var(--panel);color:var(--ink-2);text-decoration:none}
+.chip.lite{border-color:var(--seal-2);color:var(--seal-2)}
+.chip.prop{border-color:var(--seal);color:var(--seal)}
+.chip.mono{font-family:var(--mono)}
+a.chip:hover{border-color:var(--seal);color:var(--seal)}
+.prompts{display:flex;gap:6px}
+.seg-note{margin:0;font-size:11px;color:var(--ink-3)}
+.seg-block{margin:0;font-size:11.5px;line-height:1.7;color:var(--ink-2)}
+.seg-block b{font:500 10.5px/1 var(--sans);letter-spacing:.08em;color:var(--seal);margin-right:8px}
+.cut p.scomp{font:400 10.5px/1.6 var(--sans);color:var(--ink-3)}
+.ptabs{display:flex;gap:2px;margin-right:auto}
+.ptab{font:500 11px/1 var(--sans);letter-spacing:.08em;color:var(--ink-3);background:none;border:0;
+  border-bottom:1.5px solid transparent;padding:4px 6px;cursor:pointer}
+.ptab.on{color:var(--ink);border-bottom-color:var(--seal)}
+.ptab:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+
+/* 段卡 · 辅助图条：场景/人物/道具参考图 */
+.vp-aux{margin:0;font:400 11px/1.8 var(--sans);color:var(--ink-2);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.sg .vp-aux{margin-top:6px}
+.vp-aux b{font:500 10.5px/1.6 var(--sans);letter-spacing:.1em;color:var(--seal);margin-right:4px}
+.aux-in{width:44px;height:26px;object-fit:cover;border-radius:1px;border:1px solid var(--rule-2);display:block;cursor:zoom-in;margin-left:2px}
+.aux-todo{font:400 10px/1.6 var(--sans);font-style:normal;color:var(--ink-3);border:1px dashed var(--rule-2);border-radius:1px;padding:0 5px;white-space:nowrap}
+.vp-sep{color:var(--ink-3);padding:0 2px}
+/* 段卡 · 视频提示词区的分区标题 */
+.vp-h{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--rule);padding-top:9px;margin-top:1px}
+.vp-h b{font:500 11px/1 var(--sans);letter-spacing:.1em;color:var(--seal)}
+.vp-h span{font-size:10.5px;color:var(--ink-3)}
+
+/* 02 audio alignment */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule);font-size:13px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font:500 11px/1 var(--sans);letter-spacing:.1em;color:var(--ink-3);background:var(--side)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--mono);font-size:12px;white-space:nowrap}
+td a{color:var(--seal);text-decoration:none}
+td.serif{font-family:var(--serif)}
+
+.copy{flex:none;font:500 11px/1 var(--sans);color:var(--ink-2);background:var(--panel);
+  border:1px solid var(--rule-2);border-radius:2px;padding:5px 10px;cursor:pointer;transition:.15s}
+.copy:hover{border-color:var(--seal);color:var(--seal)}
+.copy:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.copy[data-done]{border-color:var(--seal);color:var(--seal)}
+.copy.mini{padding:3px 7px;font-size:10px}
+.copy.h3{border-color:var(--seal-2);color:var(--seal-2);width:100%}
+.copy.h3:hover,.copy.h3[data-done]{border-color:var(--seal);color:var(--seal)}
+
+.gate{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px}
+@media(max-width:900px){.gate{grid-template-columns:1fr}}
+.gate li{display:flex;gap:8px;padding:5px 0;font-size:12.5px;line-height:1.55}
+.gate .m{flex:none;font-weight:700}
+.gate li.ok .m{color:var(--ok)}
+.gate li.bad .m{color:var(--seal)}
+.gate li.bad{background:var(--seal-soft);border-radius:2px;padding-left:6px}
+.gate small{display:block;color:var(--ink-3)}
+.gsum{margin:10px 0 0;font-size:12px;color:var(--ink-2)}
+.gsum b{color:var(--seal)}
+
+.lightbox{position:fixed;inset:0;background:rgba(20,22,24,.88);display:none;align-items:center;
+  justify-content:center;z-index:9;cursor:zoom-out;padding:32px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:96%;max-height:96%;border:1px solid #555;border-radius:2px}
+
+.foot{margin-top:40px;font-size:11px;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .expo,.copy,.shmore{display:none!important}
+  .pp{max-height:none;overflow:visible}
+  .shots.clip{max-height:none}
+  .shots.clip::after{display:none}
+  .seggrid{grid-template-columns:minmax(0,1fr)}
+  .page{max-width:none;padding:0}
+  section.top-sec,.segcard{page-break-inside:avoid}
+  body{background:#fff}
+}
+</style></head><body>
+<div class="page">
+
+<header class="hd">
+  <h1>The Ledger</h1>
+  <span class="sub">分镜 · 第 1 集</span>
+  <span class="right">
+    <span class="gatepill pass">✓ 质量门 27 / 27</span>
+  </span>
+</header>
+
+<div class="kpis">
+  <div class="kpi accent"><div class="l">生成段</div><div class="v">5 <small>段</small></div><div class="d">一段一次调用，上限 30 秒</div></div>
+  <div class="kpi"><div class="l">分镜</div><div class="v">17 <small>切</small></div><div class="d">平均 7.1 秒一镜</div></div>
+  <div class="kpi"><div class="l">预估总时长</div><div class="v">2 分 1 秒</div><div class="d">目标 2 分 0 秒</div></div>
+  <div class="kpi"><div class="l">台词段</div><div class="v">5 <small>段</small></div><div class="d">其余是纯画面段</div></div>
+</div>
+
+
+<section class="top-sec" id="sec-segments">
+  <div class="sec-h"><span class="no">01</span><h2>分集分镜表</h2><span class="note">一段 = 一次生成 = 2–30 秒；段内 1–4 个镜头，镜间 HARD CUT、同一次生成里完成；不出分镜图</span></div>
+<section class="ep" id="ep-1">
+  <header class="ep-h">
+    <span class="ep-n">E01</span>
+    <span class="ep-est">5 段 · 共 121 秒 / 目标 120 秒</span>
+  </header>
+  
+  <div class="shots clip">
+    <div class="seggrid">
+<article class="segcard" id="seg-E01-01">
+  <header class="seg-h">
+    <b>E01-01</b>
+    <span class="sec-badge">20s · 3 切</span>
+    <span class="chip">S02 Bookshop Front</span>
+    <span class="chip lite">浓雾清晨</span>
+    <span class="beatsref">第 1 场 第 1–7 拍</span>
+  </header>
+  <p class="seg-block"><b>走位</b>开场只有年轻女子一人：她在画面中央偏右，背对镜头沿石板街向前跑，前方约三十步外是还没露出雾的店门。老店工在店门尽头的柜台，后来的男人随后从门槛远端赶来，两人不在同一画面。</p>
+  <p class="vp-aux"><b>生成这段视频需要（场景／人物／道具设定图）</b>—</p>
+  <div class="ppanel">
+    <div class="pp-h">
+      <span class="ptabs"><button class="ptab on" data-i="0">MAGI 提示词</button><button class="ptab" data-i="1">时间码版</button><button class="ptab" data-i="2">无时间码版</button></span>
+      <button class="copy" data-copy="Create a 20-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–6.00s. In thick opening fog, a young woman runs along a muddy streetside path, hanging shop signs and puddles at her feet, an old leather suitcase hugged tight against her chest; a tracking shot follows her from behind, the door not yet in sight as the fog swallows her silhouette. In an extreme wide view, the run ends and the wooden door finally emerges from the fog, the old shopkeeper squatting at the counter of the shop as a faint silhouette with his pipe ember glowing through the mist; static camera as distant watchman clappers knock, muffled by the fog.
+6.00–14.00s. In a close view, the shopkeeper stands at the counter with one hand cupped to his mouth, static camera, and the weathered old shopman with a loud, coarse, unhurried voice (S1) calls toward the street: &quot;The shop opens at dawn. Mind the step, the stone is wet.&quot; A tracking shot follows the middle-aged peddler with a bright, breathless voice (S2) hurrying along the doorstep under a loaded shoulder pole, shouting: &quot;Wait for Pell! Rushing through this fog, you lose half your breath.&quot;
+14.00–20.00s. The counter edge view holds as the middle-aged peddler steps aboard with his loaded shoulder pole and the old shopkeeper lends a hand, the two of them setting the load down into the back room together; static camera as the baskets settle. On board, the shopkeeper stands by the back room entrance facing into the back room, pipe still in his teeth; static camera as the weathered old shopman with a coarse, dry-humored voice (S1) says toward the inside: &quot;Pell, your rent is worth more than your talk.&quot;
+
+Sound: Rapid running footsteps splash along a wet streetside path through fog-damped silence, wind sighs softly along the eaves. The brass bell knock twice in the far distance, muffled by the fog, over fog-damped silence and the soft hiss of rain along the eaves. Fog-damped silence holds over the soft hiss of rain along the eaves; the coarse unhurried call carries dry and close across the street. Rattling baskets and hurried footsteps thud along the wet doorstep through fog-damped silence, rain ticking off the eaves. Baskets creak softly as the load settles onto the back room floor with a light chime of small brass bells, wood knocks gently. Slow careful footsteps creak along the wet doorstep, and the door creaks softly on its hinge under fog-damped quiet.
+Music: Sustained low strings at a very slow tempo, barely above silence.">复制</button>
+    </div>
+    <pre class="pp on">Create a 20-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–6.00s. In thick opening fog, a young woman runs along a muddy streetside path, hanging shop signs and puddles at her feet, an old leather suitcase hugged tight against her chest; a tracking shot follows her from behind, the door not yet in sight as the fog swallows her silhouette. In an extreme wide view, the run ends and the wooden door finally emerges from the fog, the old shopkeeper squatting at the counter of the shop as a faint silhouette with his pipe ember glowing through the mist; static camera as distant watchman clappers knock, muffled by the fog.
+6.00–14.00s. In a close view, the shopkeeper stands at the counter with one hand cupped to his mouth, static camera, and the weathered old shopman with a loud, coarse, unhurried voice (S1) calls toward the street: &quot;The shop opens at dawn. Mind the step, the stone is wet.&quot; A tracking shot follows the middle-aged peddler with a bright, breathless voice (S2) hurrying along the doorstep under a loaded shoulder pole, shouting: &quot;Wait for Pell! Rushing through this fog, you lose half your breath.&quot;
+14.00–20.00s. The counter edge view holds as the middle-aged peddler steps aboard with his loaded shoulder pole and the old shopkeeper lends a hand, the two of them setting the load down into the back room together; static camera as the baskets settle. On board, the shopkeeper stands by the back room entrance facing into the back room, pipe still in his teeth; static camera as the weathered old shopman with a coarse, dry-humored voice (S1) says toward the inside: &quot;Pell, your rent is worth more than your talk.&quot;
+
+Sound: Rapid running footsteps splash along a wet streetside path through fog-damped silence, wind sighs softly along the eaves. The brass bell knock twice in the far distance, muffled by the fog, over fog-damped silence and the soft hiss of rain along the eaves. Fog-damped silence holds over the soft hiss of rain along the eaves; the coarse unhurried call carries dry and close across the street. Rattling baskets and hurried footsteps thud along the wet doorstep through fog-damped silence, rain ticking off the eaves. Baskets creak softly as the load settles onto the back room floor with a light chime of small brass bells, wood knocks gently. Slow careful footsteps creak along the wet doorstep, and the door creaks softly on its hinge under fog-damped quiet.
+Music: Sustained low strings at a very slow tempo, barely above silence.</pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 3 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Bookshop Front（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Mira（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Silas（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片5 = Old Wooden Case（设定图待出图后挂载） — 仅提供道具外形与材质，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+开场只有年轻女子一人：她在画面中央偏右，背对镜头沿石板街向前跑，前方约三十步外是还没露出雾的店门。老店工在店门尽头的柜台，后来的男人随后从门槛远端赶来，两人不在同一画面。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（中景，跟拍）
+【0.00s-6.00s】镜头从背后平稳跟随一名身形清瘦的年轻女子，她双臂把Old Wooden Case紧紧搂在胸前，沿泥泞街快步小跑，鞋底踏过积水溅起水花，背影渐渐被浓雾吞没；固定镜头远望，店门从浓雾里慢慢显出轮廓，柜台蹲着一个人影，缩成一小团深色剪影，烟锅一点红光在雾里明灭；台词：正嘴状态（嘴巴正常闭合，不说话）；音效：远处梆子声闷闷响两下。
+HARD CUT
+Shot 2（全景，固定镜头）
+【6.00s-14.00s】固定镜头，老掌柜从柜台站起身，一手拢在嘴边，扯着嗓子不急不躁地朝雾里的街上吆喝；镜头平稳跟随一名挑着货担的中年货郎，他气喘吁吁地沿湿滑门槛快步赶来，扁担随脚步上下颤动，边走边扬声招呼；台词：&quot;The shop opens at dawn. Mind the step, the stone is wet.&quot; &quot;Wait for Pell! Rushing through this fog, you lose half your breath.&quot;。
+HARD CUT
+Shot 3（中景，固定镜头）
+【14.00s-20.00s】固定镜头，一名中年货郎挑着货担跨上店门，一名老掌柜顺势伸手搭住扁担，两人合力把货担缓缓放进店堂；固定镜头，老掌柜站在店堂入口，旱烟叼在嘴里没拿下来，面朝店内慢悠悠开口，语气干巴巴的；台词：&quot;Pell, your rent is worth more than your talk.&quot;；音效：货筐落地，小铜铃轻响一声。
+
+[声音设计]
+环境音：雾里石板街上急促的脚步踩着积水，檐水轻拍店门木桩，远处梆子敲了两下，随后门槛上货筐晃动的声响由远及近；货筐落进店堂时吱嘎作响，小铜铃轻轻一响，木头闷声相碰，湿门槛上传来缓慢小心的脚步声
+关键音效：远处梆子声闷闷响两下；货筐落地，小铜铃轻响一声
+配乐：极慢速度的低音弦乐持续音，几乎贴着寂静
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 3 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Bookshop Front（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Mira（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Silas（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片5 = Old Wooden Case（设定图待出图后挂载） — 仅提供道具外形与材质，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+开场只有年轻女子一人：她在画面中央偏右，背对镜头沿石板街向前跑，前方约三十步外是还没露出雾的店门。老店工在店门尽头的柜台，后来的男人随后从门槛远端赶来，两人不在同一画面。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（中景，跟拍）
+起始：镜头从背后平稳跟随一名身形清瘦的年轻女子，她双臂把Old Wooden Case紧紧搂在胸前，沿泥泞街快步小跑，鞋底踏过积水溅起水花，背影渐渐被浓雾吞没；
+末态：固定镜头远望，店门从浓雾里慢慢显出轮廓，柜台蹲着一个人影，缩成一小团深色剪影，烟锅一点红光在雾里明灭
+台词：正嘴状态（嘴巴正常闭合，不说话）；音效：远处梆子声闷闷响两下
+HARD CUT
+Shot 2（全景，固定镜头）
+起始：固定镜头，老掌柜从柜台站起身，一手拢在嘴边，扯着嗓子不急不躁地朝雾里的街上吆喝；
+末态：镜头平稳跟随一名挑着货担的中年货郎，他气喘吁吁地沿湿滑门槛快步赶来，扁担随脚步上下颤动，边走边扬声招呼
+台词：&quot;The shop opens at dawn. Mind the step, the stone is wet.&quot; &quot;Wait for Pell! Rushing through this fog, you lose half your breath.&quot;
+HARD CUT
+Shot 3（中景，固定镜头）
+起始：固定镜头，一名中年货郎挑着货担跨上店门，一名老掌柜顺势伸手搭住扁担，两人合力把货担缓缓放进店堂；
+末态：固定镜头，老掌柜站在店堂入口，旱烟叼在嘴里没拿下来，面朝店内慢悠悠开口，语气干巴巴的
+台词：&quot;Pell, your rent is worth more than your talk.&quot;；音效：货筐落地，小铜铃轻响一声
+
+[声音设计]
+环境音：雾里石板街上急促的脚步踩着积水，檐水轻拍店门木桩，远处梆子敲了两下，随后门槛上货筐晃动的声响由远及近；货筐落进店堂时吱嘎作响，小铜铃轻轻一响，木头闷声相碰，湿门槛上传来缓慢小心的脚步声
+关键音效：远处梆子声闷闷响两下；货筐落地，小铜铃轻响一声
+配乐：极慢速度的低音弦乐持续音，几乎贴着寂静
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+  </div>
+  <ol class="cuts">
+<li class="cut">
+  <div class="cut-h">
+    <b>#1</b>
+    <span class="cut-t">0.00s 起 · 6s</span>
+    <span class="cut-sc">中景 · Tracking Shot</span>
+    <span class="chip">Mira</span><span class="chip">Silas</span>
+    <span class="chip prop">Old Wooden Case</span>
+  </div>
+  <p class="scomp">35mm 广角，中景深 · 年轻女子 + 背后平视跟随 · 机位左前方 45° · 中心构图 · 视线 前方雾中 · 焦点 锁定年轻女子背影与怀中木匣 · 微晃</p>
+  <p class="sact">冷开场：一个年轻女人抱着Old Wooden Case，在雾里的石板街上跑，鞋底踏得积水直响，木匣搂得死紧。雾把她的背影吞掉。</p><p class="sact">跑到头，雾里才露出店门，只剩三步能见。Silas把掸子靠在柜台边上，蹲在柜台吧嗒旱烟，梆子声闷得像隔了层棉絮。</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#2</b>
+    <span class="cut-t">6.00s 起 · 8s</span>
+    <span class="cut-sc">全景 · Static Shot</span>
+    <span class="chip">Silas</span><span class="chip">Pell</span>
+    
+  </div>
+  <p class="scomp">35mm 广角，中景深 · 老掌柜 + 平视正侧面 · 机位右前方 45° · 三分法 · 视线 街上雾中 · 焦点 锁定老掌柜上半身 · 稳定</p>
+  <p class="sline"><b>Silas</b>The shop opens at dawn. Mind the step, the stone is wet.</p><p class="sact">门槛尽头传来担子的响动，Pell挑着货担赶上来，嗓门比人先到。</p><p class="sline"><b>Pell</b>Wait for Pell! Rushing through this fog, you lose half your breath.</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#3</b>
+    <span class="cut-t">14.00s 起 · 6s</span>
+    <span class="cut-sc">中景 · Static Shot</span>
+    <span class="chip">Silas</span><span class="chip">Pell</span>
+    
+  </div>
+  <p class="scomp">50mm 标准，中景深 · 双人 + 平视侧面 · 机位正前方 · 三分法 · 视线 脚下的货担 · 焦点 锁定两人交接货担的手 · 稳定</p>
+  <p class="sact">Pell挑着担子进店，Silas搭手帮他把担子卸进店里。</p><p class="sline"><b>Silas</b>Pell, your rent is worth more than your talk.</p>
+</li>
+  </ol>
+  
+</article>
+<article class="segcard" id="seg-E01-02">
+  <header class="seg-h">
+    <b>E01-02</b>
+    <span class="sec-badge">22s · 3 切</span>
+    <span class="chip">S02 Bookshop Front</span>
+    <span class="chip lite">浓雾清晨</span>
+    <span class="beatsref">第 1 场 第 8–13 拍</span>
+  </header>
+  <p class="seg-block"><b>走位</b>开场在店门边：后来的男人挑着货担在画面左侧踏进店，老店工在右侧伸手去接担子，两人相距约一步，都面朝店堂入口。年轻女子此时还在街上，最后一镜才上门槛。</p>
+  <p class="vp-aux"><b>生成这段视频需要（场景／人物／道具设定图）</b>—</p>
+  <div class="ppanel">
+    <div class="pp-h">
+      <span class="ptabs"><button class="ptab on" data-i="0">MAGI 提示词</button><button class="ptab" data-i="1">时间码版</button><button class="ptab" data-i="2">无时间码版</button></span>
+      <button class="copy" data-copy="Create a 22-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–8.00s. Seated in the back room beside his baskets, the grinning peddler pats them, and the middle-aged peddler with a bright, boastful voice (S2) laughs back over a static camera: &quot;Damn right. My living is worth more than my pride.&quot; A young woman in a plain qipao steps onto the wet doorstep with an old leather suitcase hugged to her chest, and a slow push in with small amplitude closes on her whitened knuckles around the case edge.
+8.00–16.00s. Holding the two-figure composition near the counter, the old shopkeeper keeps coiling rope without lifting his eyes; static camera as the weathered old shopman with a flat, indifferent voice (S1) mutters: &quot;Heavy case? Set it on the counter. If it falls, I will not pick it up.&quot; In close framing, the young woman tightens both arms around the suitcase, a gentle push in with small amplitude, and the quiet young woman with a soft but unyielding voice (S2) answers: &quot;No need. It stays with me.&quot;
+16.00–22.00s. The old shopkeeper gives her one brief glance without a word, then pulls the doorstep aboard; static camera. A slow pull out opens across the dark water as (S1) plants the pole and calls: &quot;Come in. Wipe your feet.&quot; — the shop slides forward and the door lantern dissolves into fog.
+
+Sound: Basket straps rustle under the patting hand, wood knocks gently, and the wall rocks in a slow gentle rhythm. Slow careful footsteps creak along the wet doorstep, water lapping softly against the doorposts below. Rope fibers rasp over the counter edge, the bamboo pole knocks once and dips with a heavy push, and the doorstep planks are dragged aboard. Rope fibers rasp faintly over the counter edge while the soft unyielding reply falls into a lull, water sliding under the wall. The doorstep planks are dragged aboard in one pull, the bamboo pole knocking once as it dips into the street. The bamboo pole plants hard and dips with a heavy push, the wall slides forward, and water folds away from the counter into the fog.
+Music: Sparse low strings at a slow tempo fade in for a few seconds and out again.">复制</button>
+    </div>
+    <pre class="pp on">Create a 22-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–8.00s. Seated in the back room beside his baskets, the grinning peddler pats them, and the middle-aged peddler with a bright, boastful voice (S2) laughs back over a static camera: &quot;Damn right. My living is worth more than my pride.&quot; A young woman in a plain qipao steps onto the wet doorstep with an old leather suitcase hugged to her chest, and a slow push in with small amplitude closes on her whitened knuckles around the case edge.
+8.00–16.00s. Holding the two-figure composition near the counter, the old shopkeeper keeps coiling rope without lifting his eyes; static camera as the weathered old shopman with a flat, indifferent voice (S1) mutters: &quot;Heavy case? Set it on the counter. If it falls, I will not pick it up.&quot; In close framing, the young woman tightens both arms around the suitcase, a gentle push in with small amplitude, and the quiet young woman with a soft but unyielding voice (S2) answers: &quot;No need. It stays with me.&quot;
+16.00–22.00s. The old shopkeeper gives her one brief glance without a word, then pulls the doorstep aboard; static camera. A slow pull out opens across the dark water as (S1) plants the pole and calls: &quot;Come in. Wipe your feet.&quot; — the shop slides forward and the door lantern dissolves into fog.
+
+Sound: Basket straps rustle under the patting hand, wood knocks gently, and the wall rocks in a slow gentle rhythm. Slow careful footsteps creak along the wet doorstep, water lapping softly against the doorposts below. Rope fibers rasp over the counter edge, the bamboo pole knocks once and dips with a heavy push, and the doorstep planks are dragged aboard. Rope fibers rasp faintly over the counter edge while the soft unyielding reply falls into a lull, water sliding under the wall. The doorstep planks are dragged aboard in one pull, the bamboo pole knocking once as it dips into the street. The bamboo pole plants hard and dips with a heavy push, the wall slides forward, and water folds away from the counter into the fog.
+Music: Sparse low strings at a slow tempo fade in for a few seconds and out again.</pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 3 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Bookshop Front（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Mira（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Silas（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片5 = Old Wooden Case（设定图待出图后挂载） — 仅提供道具外形与材质，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+开场在店门边：后来的男人挑着货担在画面左侧踏进店，老店工在右侧伸手去接担子，两人相距约一步，都面朝店堂入口。年轻女子此时还在街上，最后一镜才上门槛。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（特写，推镜）
+【0.00s-8.00s】固定镜头，中年货郎坐在长凳上，一手拍着身边的货筐，嘴角向两侧提起、眼周挤出一圈细纹地回话；镜头小幅缓推，一名身形清瘦的年轻女子最后一个踏上湿滑的门槛，Old Wooden Case抱在怀里，推近到她攥着箱沿、用力到发白的指节；台词：&quot;Damn right. My living is worth more than my pride.&quot;。
+HARD CUT
+Shot 2（中景，固定镜头）
+【8.00s-16.00s】固定镜头，老掌柜低头一圈圈盘着麻绳，眼皮都没抬，随口撂下一句；旁边抱着木匣的年轻女子站着没动；镜头小幅缓推，年轻女子双臂把木匣又收紧一些，下巴微抬，声音很轻却不留商量地回答；台词：&quot;Heavy case? Set it on the counter. If it falls, I will not pick it up.&quot; &quot;No need. It stays with me.&quot;。
+HARD CUT
+Shot 3（全景，固定镜头）
+【16.00s-22.00s】固定镜头，老掌柜看了她一眼没有说话，转身把门板拖进店；镜头缓缓拉开，老掌柜把掸子往街上一点，扬声招呼坐稳，店门朝街缓缓推开，店门的灯笼慢慢隐进雾里；台词：&quot;Come in. Wipe your feet.&quot;。
+
+[声音设计]
+环境音：货筐落进店堂时吱嘎作响，小铜铃轻轻一响，木头闷声相碰，湿门槛上传来缓慢小心的脚步声；麻绳纤维擦过店门，掸子点地一声闷响后沉沉一撑，门槛木板被拖进店
+配乐：稀疏的低音弦乐慢速淡入，几拍后又淡出
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 3 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Bookshop Front（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Mira（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Silas（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片5 = Old Wooden Case（设定图待出图后挂载） — 仅提供道具外形与材质，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+开场在店门边：后来的男人挑着货担在画面左侧踏进店，老店工在右侧伸手去接担子，两人相距约一步，都面朝店堂入口。年轻女子此时还在街上，最后一镜才上门槛。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（特写，推镜）
+起始：固定镜头，中年货郎坐在长凳上，一手拍着身边的货筐，嘴角向两侧提起、眼周挤出一圈细纹地回话；
+末态：镜头小幅缓推，一名身形清瘦的年轻女子最后一个踏上湿滑的门槛，Old Wooden Case抱在怀里，推近到她攥着箱沿、用力到发白的指节
+台词：&quot;Damn right. My living is worth more than my pride.&quot;
+HARD CUT
+Shot 2（中景，固定镜头）
+起始：固定镜头，老掌柜低头一圈圈盘着麻绳，眼皮都没抬，随口撂下一句；
+末态：镜头小幅缓推，年轻女子双臂把木匣又收紧一些，下巴微抬，声音很轻却不留商量地回答
+台词：&quot;Heavy case? Set it on the counter. If it falls, I will not pick it up.&quot; &quot;No need. It stays with me.&quot;
+HARD CUT
+Shot 3（全景，固定镜头）
+起始：固定镜头，老掌柜看了她一眼没有说话，转身把门板拖进店；
+末态：镜头缓缓拉开，老掌柜把掸子往街上一点，扬声招呼坐稳，店门朝街缓缓推开，店门的灯笼慢慢隐进雾里
+台词：&quot;Come in. Wipe your feet.&quot;
+
+[声音设计]
+环境音：货筐落进店堂时吱嘎作响，小铜铃轻轻一响，木头闷声相碰，湿门槛上传来缓慢小心的脚步声；麻绳纤维擦过店门，掸子点地一声闷响后沉沉一撑，门槛木板被拖进店
+配乐：稀疏的低音弦乐慢速淡入，几拍后又淡出
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+  </div>
+  <ol class="cuts">
+<li class="cut">
+  <div class="cut-h">
+    <b>#1</b>
+    <span class="cut-t">0.00s 起 · 8s</span>
+    <span class="cut-sc">特写 · Push In</span>
+    <span class="chip">Pell</span><span class="chip">Mira</span>
+    <span class="chip prop">Old Wooden Case</span>
+  </div>
+  <p class="scomp">50mm 标准，中浅景深 · 中年货郎 + 平视正面 · 机位右后方 45° · 三分法 · 视线 店堂入口的老掌柜 · 焦点 锁定中年货郎上半身 · 稳定</p>
+  <p class="sline"><b>Pell</b>Damn right. My living is worth more than my pride.</p><p class="sact">Mira最后一个踏上门槛。Old Wooden Case抱在怀里，指节因为用力而发白。</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#2</b>
+    <span class="cut-t">8.00s 起 · 8s</span>
+    <span class="cut-sc">中景 · Static Shot</span>
+    <span class="chip">Mira</span><span class="chip">Silas</span>
+    <span class="chip prop">Old Wooden Case</span>
+  </div>
+  <p class="scomp">50mm 标准，中景深 · 双人 + 平视侧面 · 机位左前方 45° · 三分法 · 视线 老掌柜看麻绳，年轻女子看老掌柜 · 焦点 锁定老掌柜手中的麻绳 · 稳定</p>
+  <p class="sline"><b>Silas</b>Heavy case? Set it on the counter. If it falls, I will not pick it up.</p><p class="sline"><b>Mira</b>No need. It stays with me.</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#3</b>
+    <span class="cut-t">16.00s 起 · 6s</span>
+    <span class="cut-sc">全景 · Static Shot</span>
+    <span class="chip">Silas</span>
+    
+  </div>
+  <p class="scomp">35mm 广角，中景深 · 柜台 + 平视侧面 · 机位右前方 45° · 对角线构图 · 视线 老掌柜先看年轻女子，再看门槛 · 焦点 锁定老掌柜 · 稳定</p>
+  <p class="sact">Silas看了她一眼，没说话。他收了门槛，掸柜台转身，店门缩回雾里。</p><p class="sline"><b>Silas</b>Come in. Wipe your feet.</p>
+</li>
+  </ol>
+  
+</article>
+<article class="segcard" id="seg-E01-03">
+  <header class="seg-h">
+    <b>E01-03</b>
+    <span class="sec-badge">30s · 4 切</span>
+    <span class="chip">S01 Back Room</span>
+    <span class="chip lite">晨雾</span>
+    <span class="beatsref">第 2 场 第 1–8 拍</span>
+  </header>
+  <p class="seg-block"><b>走位</b>昏暗店堂里：沉默男子在画面左侧靠墙坐，右手揣在大衣口袋里；后来的男人坐在右侧，货担占了半条长凳，两人相隔约一臂。门框在画面深处，年轻女子从那里进来。</p>
+  <p class="vp-aux"><b>生成这段视频需要（场景／人物／道具设定图）</b>—</p>
+  <div class="ppanel">
+    <div class="pp-h">
+      <span class="ptabs"><button class="ptab on" data-i="0">MAGI 提示词</button><button class="ptab" data-i="1">时间码版</button><button class="ptab" data-i="2">无时间码版</button></span>
+      <button class="copy" data-copy="Create a 30-second 4-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–8.00s. The dim back room holds: goods baskets hog half a bench while the tall man leans against the wall, right hand buried in his pocket, completely still; static camera as the back room rocks gently. The grinning peddler leans toward the aisle, static camera, and the middle-aged peddler with a bright, over-familiar voice (S1) asks: &quot;First time in this shop, miss? I can always tell.&quot;
+8.00–16.00s. A tracking shot follows the young woman crossing to the farthest corner seat without answering, settling the old leather suitcase on her knees and folding both arms around it. The close framing holds on the peddler half risen from his bench; static camera as the peddler with a warm, pushy voice (S1) presses: &quot;Kin waiting in town, or a lodging house? Pell knows every door.&quot;
+16.00–24.00s. In a reverse close-up, the young woman keeps her eyes lowered over a static camera, and the quiet young woman with a flat, guarded voice (S2) replies: &quot;Just let me pass. No trouble, please.&quot; His hand starts toward the suitcase on her knees while a slow push in with small amplitude tightens the frame, and (S1) the corners of his mouth pull wider: &quot;Hey, no formality indoors. Give me the case, it rides steady on the shelf.&quot;
+24.00–30.00s. An insert lands hard: the young woman's hand slams down on the suitcase lid, pinning the brass clasp under her fingers — fast and hard; static camera on the impact. The back room chatter dies, the peddler's reaching hand hangs frozen mid-air and the corners of his mouth stop mid-pull; static camera.
+
+Sound: The wall creaks in a slow rhythm over water sliding beneath the boards, basket straps rustle once. The wall creaks in a slow rhythm over water sliding beneath the boards; the over-familiar voice sits close and bright above it. Footsteps knock softly across the floor before a bench creaks under the settling suitcase and her weight. A bench scrapes as he rises, clothes rustle in the narrow back room, and the wall keeps its slow creak over passing water. Clothes rustle faintly in the narrow back room, the wall keeps its slow creak over passing water. Clothes rustle as the reaching hand crosses the aisle, the wall keeps its slow creak over passing water. A flat sharp slap of palm on leather cuts through the back room followed by a sudden hush. A sudden hush holds after the slap; the bamboo pole dips and drips in a steady cycle at the counter.
+Music: ">复制</button>
+    </div>
+    <pre class="pp on">Create a 30-second 4-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–8.00s. The dim back room holds: goods baskets hog half a bench while the tall man leans against the wall, right hand buried in his pocket, completely still; static camera as the back room rocks gently. The grinning peddler leans toward the aisle, static camera, and the middle-aged peddler with a bright, over-familiar voice (S1) asks: &quot;First time in this shop, miss? I can always tell.&quot;
+8.00–16.00s. A tracking shot follows the young woman crossing to the farthest corner seat without answering, settling the old leather suitcase on her knees and folding both arms around it. The close framing holds on the peddler half risen from his bench; static camera as the peddler with a warm, pushy voice (S1) presses: &quot;Kin waiting in town, or a lodging house? Pell knows every door.&quot;
+16.00–24.00s. In a reverse close-up, the young woman keeps her eyes lowered over a static camera, and the quiet young woman with a flat, guarded voice (S2) replies: &quot;Just let me pass. No trouble, please.&quot; His hand starts toward the suitcase on her knees while a slow push in with small amplitude tightens the frame, and (S1) the corners of his mouth pull wider: &quot;Hey, no formality indoors. Give me the case, it rides steady on the shelf.&quot;
+24.00–30.00s. An insert lands hard: the young woman's hand slams down on the suitcase lid, pinning the brass clasp under her fingers — fast and hard; static camera on the impact. The back room chatter dies, the peddler's reaching hand hangs frozen mid-air and the corners of his mouth stop mid-pull; static camera.
+
+Sound: The wall creaks in a slow rhythm over water sliding beneath the boards, basket straps rustle once. The wall creaks in a slow rhythm over water sliding beneath the boards; the over-familiar voice sits close and bright above it. Footsteps knock softly across the floor before a bench creaks under the settling suitcase and her weight. A bench scrapes as he rises, clothes rustle in the narrow back room, and the wall keeps its slow creak over passing water. Clothes rustle faintly in the narrow back room, the wall keeps its slow creak over passing water. Clothes rustle as the reaching hand crosses the aisle, the wall keeps its slow creak over passing water. A flat sharp slap of palm on leather cuts through the back room followed by a sudden hush. A sudden hush holds after the slap; the bamboo pole dips and drips in a steady cycle at the counter.
+Music: </pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 3 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Back Room（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Cole（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Mira（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片5 = Old Wooden Case（设定图待出图后挂载） — 仅提供道具外形与材质，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+昏暗店堂里：沉默男子在画面左侧靠墙坐，右手揣在大衣口袋里；后来的男人坐在右侧，货担占了半条长凳，两人相隔约一臂。门框在画面深处，年轻女子从那里进来。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（中景，固定镜头）
+【0.00s-8.00s】固定镜头，昏暗的店堂随水轻轻摇晃，货担占去半条长凳，一名身形高瘦的男子靠着墙坐着，右手揣在口袋里一动不动；固定镜头，中年货郎嘴角提起、眼周挤出细纹，朝过道探过身，自来熟地搭话；台词：&quot;First time in this shop, miss? I can always tell.&quot;。
+HARD CUT
+Shot 2（特写，固定镜头）
+【8.00s-16.00s】镜头平稳跟随年轻女子穿过店堂，她没有接话，径直走到离所有人最远的角落坐下，把木匣搁在膝上，双臂环住；固定镜头，中年货郎从长凳上半欠起身，脸颊堆起、眼尾弯下，眼睛却在打量对面，追着又问一句；台词：&quot;Kin waiting in town, or a lodging house? Pell knows every door.&quot;。
+HARD CUT
+Shot 3（中景，推镜）
+【16.00s-24.00s】固定镜头，年轻女子垂着眼没有抬头，双臂仍环着膝上的木匣，语气平淡地回绝；镜头小幅缓推，中年货郎笑得更开，一边说一边把手伸向年轻女子膝上的木匣，画面随之收紧；台词：&quot;Just let me pass. No trouble, please.&quot; &quot;Hey, no formality indoors. Give me the case, it rides steady on the shelf.&quot;。
+HARD CUT
+Shot 4（特写，固定镜头）
+【24.00s-30.00s】固定镜头，一只手猛地按住木匣箱盖，把锁扣压在指下，又快又重；画面边缘另一只伸过来的手僵住；固定镜头，满店的闲谈声一下停了，中年货郎的手僵在半空，嘴角的弧度停在半空；台词：正嘴状态（嘴巴正常闭合，不说话）；音效：手掌拍在皮面上的一声闷响。
+
+[声音设计]
+环境音：店门随水缓慢吱呀，铺底下水流滑过，货担绳索窸窣，甲板上轻轻的脚步声后长凳一响；长凳被起身带得一刮，窄店堂里衣料窸窣，店门继续在流水上缓缓吱呀；手掌拍在皮面上的清脆一声划破店堂，随即一片寂静，柜台掸子一下下入水、滴水
+关键音效：手掌拍在皮面上的一声闷响
+配乐：无配乐——以环境声与动作声为节奏。
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 3 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Back Room（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Cole（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Mira（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片5 = Old Wooden Case（设定图待出图后挂载） — 仅提供道具外形与材质，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+昏暗店堂里：沉默男子在画面左侧靠墙坐，右手揣在大衣口袋里；后来的男人坐在右侧，货担占了半条长凳，两人相隔约一臂。门框在画面深处，年轻女子从那里进来。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（中景，固定镜头）
+起始：固定镜头，昏暗的店堂随水轻轻摇晃，货担占去半条长凳，一名身形高瘦的男子靠着墙坐着，右手揣在口袋里一动不动；
+末态：固定镜头，中年货郎嘴角提起、眼周挤出细纹，朝过道探过身，自来熟地搭话
+台词：&quot;First time in this shop, miss? I can always tell.&quot;
+HARD CUT
+Shot 2（特写，固定镜头）
+起始：镜头平稳跟随年轻女子穿过店堂，她没有接话，径直走到离所有人最远的角落坐下，把木匣搁在膝上，双臂环住；
+末态：固定镜头，中年货郎从长凳上半欠起身，脸颊堆起、眼尾弯下，眼睛却在打量对面，追着又问一句
+台词：&quot;Kin waiting in town, or a lodging house? Pell knows every door.&quot;
+HARD CUT
+Shot 3（中景，推镜）
+起始：固定镜头，年轻女子垂着眼没有抬头，双臂仍环着膝上的木匣，语气平淡地回绝；
+末态：镜头小幅缓推，中年货郎笑得更开，一边说一边把手伸向年轻女子膝上的木匣，画面随之收紧
+台词：&quot;Just let me pass. No trouble, please.&quot; &quot;Hey, no formality indoors. Give me the case, it rides steady on the shelf.&quot;
+HARD CUT
+Shot 4（特写，固定镜头）
+起始：固定镜头，一只手猛地按住木匣箱盖，把锁扣压在指下，又快又重；
+末态：固定镜头，满店的闲谈声一下停了，中年货郎的手僵在半空，嘴角的弧度停在半空
+台词：正嘴状态（嘴巴正常闭合，不说话）；音效：手掌拍在皮面上的一声闷响
+
+[声音设计]
+环境音：店门随水缓慢吱呀，铺底下水流滑过，货担绳索窸窣，甲板上轻轻的脚步声后长凳一响；长凳被起身带得一刮，窄店堂里衣料窸窣，店门继续在流水上缓缓吱呀；手掌拍在皮面上的清脆一声划破店堂，随即一片寂静，柜台掸子一下下入水、滴水
+关键音效：手掌拍在皮面上的一声闷响
+配乐：无配乐——以环境声与动作声为节奏。
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+  </div>
+  <ol class="cuts">
+<li class="cut">
+  <div class="cut-h">
+    <b>#1</b>
+    <span class="cut-t">0.00s 起 · 8s</span>
+    <span class="cut-sc">中景 · Static Shot</span>
+    <span class="chip">Cole</span><span class="chip">Pell</span>
+    
+  </div>
+  <p class="scomp">24mm 广角，深景深 · 店堂 + 平视正面 · 机位左后方 45° · 对称构图 · 视线 长大衣男子望着门外 · 焦点 锁定长大衣男子 · 稳定</p>
+  <p class="sact">店里坐着两个人。Pell的货担占了半条长凳，Cole靠着墙，右手揣在大衣口袋里没动过。</p><p class="sline"><b>Pell</b>First time in this shop, miss? I can always tell.</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#2</b>
+    <span class="cut-t">8.00s 起 · 8s</span>
+    <span class="cut-sc">特写 · Static Shot</span>
+    <span class="chip">Mira</span><span class="chip">Pell</span>
+    <span class="chip prop">Old Wooden Case</span>
+  </div>
+  <p class="scomp">35mm 广角，中景深 · 年轻女子 + 侧面平视跟随 · 机位右后方 45° · 引导线构图 · 视线 店角的空位 · 焦点 锁定年轻女子和怀中木匣 · 微晃</p>
+  <p class="sact">Mira拣了离所有人最远的角落坐下，木匣搁在膝上，双臂环着。</p><p class="sline"><b>Pell</b>Kin waiting in town, or a lodging house? Pell knows every door.</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#3</b>
+    <span class="cut-t">16.00s 起 · 8s</span>
+    <span class="cut-sc">中景 · Push In</span>
+    <span class="chip">Mira</span><span class="chip">Pell</span>
+    <span class="chip prop">Old Wooden Case</span>
+  </div>
+  <p class="scomp">85mm 长焦，浅景深 · 年轻女子 + 平视正面 · 机位左前方 45° · 中心构图 · 视线 膝上的木匣 · 焦点 锁定年轻女子面部 · 稳定</p>
+  <p class="sline"><b>Mira</b>Just let me pass. No trouble, please.</p><p class="sline"><b>Pell</b>Hey, no formality indoors. Give me the case, it rides steady on the shelf.</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#4</b>
+    <span class="cut-t">24.00s 起 · 6s</span>
+    <span class="cut-sc">特写 · Static Shot</span>
+    <span class="chip">Mira</span><span class="chip">Pell</span>
+    <span class="chip prop">Old Wooden Case</span>
+  </div>
+  <p class="scomp">100mm 微距，极浅景深 · 箱盖 + 俯视 30° · 机位右前方 45° · 中心构图 · 视线 不露脸 · 焦点 锁定按在箱盖上的手 · 稳定</p>
+  <p class="sact">Mira一把按住箱盖，动作快得吓人。</p><p class="sact">满店的闲谈声戛然而止。Pell的手停在半空，笑僵在脸上。</p>
+</li>
+  </ol>
+  
+</article>
+<article class="segcard" id="seg-E01-04">
+  <header class="seg-h">
+    <b>E01-04</b>
+    <span class="sec-badge">29s · 4 切</span>
+    <span class="chip">S01 Back Room</span>
+    <span class="chip lite">晨雾</span>
+    <span class="beatsref">第 2 场 第 9–16 拍</span>
+  </header>
+  <p class="seg-block"><b>走位</b>年轻女子在画面右侧坐着，木匣在膝上；后来的男人在左侧，手悬在木匣上方约一掌处；老店工在画面深处门框外的柜台，背对店堂掸柜台。</p>
+  <p class="vp-aux"><b>生成这段视频需要（场景／人物／道具设定图）</b>—</p>
+  <div class="ppanel">
+    <div class="pp-h">
+      <span class="ptabs"><button class="ptab on" data-i="0">MAGI 提示词</button><button class="ptab" data-i="1">时间码版</button><button class="ptab" data-i="2">无时间码版</button></span>
+      <button class="copy" data-copy="Create a 29-second 4-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–7.00s. The view reaches through the opening toward the counter, static camera, and the weathered old shopman with a slow, even voice (S1) says without stopping his pole work: &quot;Rule in this shop: no asking where you are from, no touching luggage.&quot; The peddler pulls his hand back and counters his head twice over a static camera, and the peddler with a deflated, placating voice (S2) mutters: &quot;Yes, yes, Pell talks too much, too much.&quot;
+7.00–14.00s. The mid-street view holds: fog hugging the street into one gray sheet, the shop a dark sliver, the shopkeeper a still vertical figure at the counter; static camera while the peddler's restless silhouette stirs in the back room. Static camera inside the back room as the peddler with a fidgety, talk-filling voice (S1) calls toward the counter: &quot;Silas, this fog is wicked today. Will the delivery get through?&quot;
+14.00–22.00s. At the counter, without turning, over a static camera with the pole rising and falling, the weathered old shopman with an unhurried, granite-steady voice (S2) answers: &quot;Forty years in this shop. There is no order I have not filled.&quot; Keeping the back room composition, the peddler turns to the tall man; static camera, and the peddler with a probing, cheerful voice (S1) tries: &quot;This gentleman is a stranger. Off to the county town too?&quot;
+22.00–29.00s. In close framing, the tall man gives a single faint nod, eyes never leaving the fog; static camera. The peddler shrugs theatrically to the whole back room, static camera, and the same cheerful voice (S1) sighs: &quot;Fine. A shop full of mutes, and I am the only one with a mouth.&quot;
+
+Sound: The bamboo pole dips and drips in a steady cycle at the counter while the level voice carries evenly through the hush. The hush holds; a low placating mutter barely lifts over water dripping from the raised pole at the counter. The pole enters and leaves the street in slow even strokes, fog-muffled ripples spread along the wall. The pole enters and leaves the street in slow even strokes, fog-muffled ripples spread along the wall; the fidgety voice carries small and bright across the street. The pole rises and falls in slow steady strokes as the granite-steady answer rolls once across the street. The wall groans softly on a slow swell; the probing voice fades into one dry laugh from the counter over water knocking in a steady patient rhythm. The wall groans softly on a slow swell over water knocking in a steady patient rhythm; the nod passes without a sound. A short huff of breath accompanies the shrug over the wall's slow groan on a gentle swell.
+Music: ">复制</button>
+    </div>
+    <pre class="pp on">Create a 29-second 4-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–7.00s. The view reaches through the opening toward the counter, static camera, and the weathered old shopman with a slow, even voice (S1) says without stopping his pole work: &quot;Rule in this shop: no asking where you are from, no touching luggage.&quot; The peddler pulls his hand back and counters his head twice over a static camera, and the peddler with a deflated, placating voice (S2) mutters: &quot;Yes, yes, Pell talks too much, too much.&quot;
+7.00–14.00s. The mid-street view holds: fog hugging the street into one gray sheet, the shop a dark sliver, the shopkeeper a still vertical figure at the counter; static camera while the peddler's restless silhouette stirs in the back room. Static camera inside the back room as the peddler with a fidgety, talk-filling voice (S1) calls toward the counter: &quot;Silas, this fog is wicked today. Will the delivery get through?&quot;
+14.00–22.00s. At the counter, without turning, over a static camera with the pole rising and falling, the weathered old shopman with an unhurried, granite-steady voice (S2) answers: &quot;Forty years in this shop. There is no order I have not filled.&quot; Keeping the back room composition, the peddler turns to the tall man; static camera, and the peddler with a probing, cheerful voice (S1) tries: &quot;This gentleman is a stranger. Off to the county town too?&quot;
+22.00–29.00s. In close framing, the tall man gives a single faint nod, eyes never leaving the fog; static camera. The peddler shrugs theatrically to the whole back room, static camera, and the same cheerful voice (S1) sighs: &quot;Fine. A shop full of mutes, and I am the only one with a mouth.&quot;
+
+Sound: The bamboo pole dips and drips in a steady cycle at the counter while the level voice carries evenly through the hush. The hush holds; a low placating mutter barely lifts over water dripping from the raised pole at the counter. The pole enters and leaves the street in slow even strokes, fog-muffled ripples spread along the wall. The pole enters and leaves the street in slow even strokes, fog-muffled ripples spread along the wall; the fidgety voice carries small and bright across the street. The pole rises and falls in slow steady strokes as the granite-steady answer rolls once across the street. The wall groans softly on a slow swell; the probing voice fades into one dry laugh from the counter over water knocking in a steady patient rhythm. The wall groans softly on a slow swell over water knocking in a steady patient rhythm; the nod passes without a sound. A short huff of breath accompanies the shrug over the wall's slow groan on a gentle swell.
+Music: </pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 3 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Back Room（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Silas（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Cole（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+年轻女子在画面右侧坐着，木匣在膝上；后来的男人在左侧，手悬在木匣上方约一掌处；老店工在画面深处门框外的柜台，背对店堂掸柜台。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（中景，固定镜头）
+【0.00s-7.00s】固定镜头，从门框望向柜台，老掌柜手里的掸子不停，头也不回，不紧不慢地撂下一句规矩；固定镜头，中年货郎讪讪地把手缩回来，点了两下头，挤着赔笑嘟囔；台词：&quot;Rule in this shop: no asking where you are from, no touching luggage.&quot; &quot;Yes, yes, Pell talks too much, too much.&quot;。
+HARD CUT
+Shot 2（大远景，固定镜头）
+【7.00s-14.00s】固定镜头远望街心，雾贴着水面走，小铺只是一道暗影，柜台掸柜台的身影一动不动，店堂里一个坐不住的身影在张望；固定镜头，中年货郎坐不住，左右张望了一圈，扭头朝柜台没话找话地喊；台词：&quot;Silas, this fog is wicked today. Will the delivery get through?&quot;。
+HARD CUT
+Shot 3（中景，固定镜头）
+【14.00s-22.00s】固定镜头对着柜台，老掌柜背对镜头，掸子一起一落没有停，头也不回，稳稳地答了一句；固定镜头，中年货郎转向身形高瘦的男子，嘴角堆起、声音放软试探着问，对方的目光仍落在门框外的雾里；台词：&quot;Forty years in this shop. There is no order I have not filled.&quot; &quot;This gentleman is a stranger. Off to the county town too?&quot;。
+HARD CUT
+Shot 4（特写，固定镜头）
+【22.00s-29.00s】固定镜头，长大衣男子极轻地点了一下头，眼睛始终没离开门外的雾；固定镜头，中年货郎冲满店的人夸张地耸了耸肩，两手一摊，自讨没趣地叹气；台词：&quot;Fine. A shop full of mutes, and I am the only one with a mouth.&quot;。
+
+[声音设计]
+环境音：手掌拍在皮面上的清脆一声划破店堂，随即一片寂静，柜台掸子一下下入水、滴水；掸子缓慢均匀地入水出水，雾里闷住的涟漪沿店门散开，货郎挪动身子时货担绳子吱的一声；店门在缓慢的起伏里低低作响，耸肩时一声短促的出气，柜台传来一声干笑，铺底的水一下一下耐心地敲着
+配乐：无配乐——以环境声与动作声为节奏。
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 3 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Back Room（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Silas（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Cole（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+年轻女子在画面右侧坐着，木匣在膝上；后来的男人在左侧，手悬在木匣上方约一掌处；老店工在画面深处门框外的柜台，背对店堂掸柜台。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（中景，固定镜头）
+起始：固定镜头，从门框望向柜台，老掌柜手里的掸子不停，头也不回，不紧不慢地撂下一句规矩；
+末态：固定镜头，中年货郎讪讪地把手缩回来，点了两下头，挤着赔笑嘟囔
+台词：&quot;Rule in this shop: no asking where you are from, no touching luggage.&quot; &quot;Yes, yes, Pell talks too much, too much.&quot;
+HARD CUT
+Shot 2（大远景，固定镜头）
+起始：固定镜头远望街心，雾贴着水面走，小铺只是一道暗影，柜台掸柜台的身影一动不动，店堂里一个坐不住的身影在张望；
+末态：固定镜头，中年货郎坐不住，左右张望了一圈，扭头朝柜台没话找话地喊
+台词：&quot;Silas, this fog is wicked today. Will the delivery get through?&quot;
+HARD CUT
+Shot 3（中景，固定镜头）
+起始：固定镜头对着柜台，老掌柜背对镜头，掸子一起一落没有停，头也不回，稳稳地答了一句；
+末态：固定镜头，中年货郎转向身形高瘦的男子，嘴角堆起、声音放软试探着问，对方的目光仍落在门框外的雾里
+台词：&quot;Forty years in this shop. There is no order I have not filled.&quot; &quot;This gentleman is a stranger. Off to the county town too?&quot;
+HARD CUT
+Shot 4（特写，固定镜头）
+起始：固定镜头，长大衣男子极轻地点了一下头，眼睛始终没离开门外的雾；
+末态：固定镜头，中年货郎冲满店的人夸张地耸了耸肩，两手一摊，自讨没趣地叹气
+台词：&quot;Fine. A shop full of mutes, and I am the only one with a mouth.&quot;
+
+[声音设计]
+环境音：手掌拍在皮面上的清脆一声划破店堂，随即一片寂静，柜台掸子一下下入水、滴水；掸子缓慢均匀地入水出水，雾里闷住的涟漪沿店门散开，货郎挪动身子时货担绳子吱的一声；店门在缓慢的起伏里低低作响，耸肩时一声短促的出气，柜台传来一声干笑，铺底的水一下一下耐心地敲着
+配乐：无配乐——以环境声与动作声为节奏。
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+  </div>
+  <ol class="cuts">
+<li class="cut">
+  <div class="cut-h">
+    <b>#1</b>
+    <span class="cut-t">0.00s 起 · 7s</span>
+    <span class="cut-sc">中景 · Static Shot</span>
+    <span class="chip">Silas</span><span class="chip">Pell</span>
+    
+  </div>
+  <p class="scomp">35mm 广角，深景深 · 门框 + 平视望向柜台 · 机位正前方 · 框架构图 · 视线 前方街口 · 焦点 锁定柜台掸柜台的老掌柜 · 稳定</p>
+  <p class="sline"><b>Silas</b>Rule in this shop: no asking where you are from, no touching luggage.</p><p class="sline"><b>Pell</b>Yes, yes, Pell talks too much, too much.</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#2</b>
+    <span class="cut-t">7.00s 起 · 7s</span>
+    <span class="cut-sc">大远景 · Static Shot</span>
+    <span class="chip">Pell</span>
+    
+  </div>
+  <p class="scomp">24mm 广角，深景深 · 街口 + 平视远眺 · 机位左后方 45° · 三分法 · 视线 中年货郎四处张望 · 焦点 锁定街心的小铺 · 稳定</p>
+  <p class="sact">铺行街心，雾贴着水皮走。Pell东张西望，眼睛老往木匣上瞟。</p><p class="sline"><b>Pell</b>Silas, this fog is wicked today. Will the delivery get through?</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#3</b>
+    <span class="cut-t">14.00s 起 · 8s</span>
+    <span class="cut-sc">中景 · Static Shot</span>
+    <span class="chip">Silas</span><span class="chip">Cole</span><span class="chip">Pell</span>
+    
+  </div>
+  <p class="scomp">35mm 广角，中景深 · 老掌柜 + 背后平视 · 机位右后方 45° · 中心构图 · 视线 前方街口 · 焦点 锁定老掌柜背影 · 稳定</p>
+  <p class="sline"><b>Silas</b>Forty years in this shop. There is no order I have not filled.</p><p class="sline"><b>Pell</b>This gentleman is a stranger. Off to the county town too?</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#4</b>
+    <span class="cut-t">22.00s 起 · 7s</span>
+    <span class="cut-sc">特写 · Static Shot</span>
+    <span class="chip">Cole</span><span class="chip">Pell</span>
+    
+  </div>
+  <p class="scomp">85mm 长焦，浅景深 · 长大衣男子 + 平视正侧面 · 机位左前方 45° · 三分法 · 视线 门框外的雾 · 焦点 锁定长大衣男子的眼睛 · 稳定</p>
+  <p class="sact">Cole点了点头，眼睛却看着门外的雾，没接这个话头。</p><p class="sline"><b>Pell</b>Fine. A shop full of mutes, and I am the only one with a mouth.</p>
+</li>
+  </ol>
+  
+</article>
+<article class="segcard" id="seg-E01-05">
+  <header class="seg-h">
+    <b>E01-05</b>
+    <span class="sec-badge">20s · 3 切</span>
+    <span class="chip">S01 Back Room</span>
+    <span class="chip lite">晨雾</span>
+    <span class="beatsref">第 2 场 第 17–22 拍</span>
+  </header>
+  <p class="seg-block"><b>走位</b>店堂里：后来的男人在画面右侧转身面向左侧的沉默男子，两人相距约一臂；沉默男子靠墙坐，脸朝门框外的雾，右手在大衣口袋里。老店工在画面深处的柜台。</p>
+  <p class="vp-aux"><b>生成这段视频需要（场景／人物／道具设定图）</b>—</p>
+  <div class="ppanel">
+    <div class="pp-h">
+      <span class="ptabs"><button class="ptab on" data-i="0">MAGI 提示词</button><button class="ptab" data-i="1">时间码版</button><button class="ptab" data-i="2">无时间码版</button></span>
+      <button class="copy" data-copy="Create a 20-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–6.00s. From inside the back room, the old shopkeeper's back shakes once with a short laugh he does not turn around for; static camera while water ticks under the wall in a slow rhythm. Holding the framing, the fabric over his chest pocket tightens as the hidden right hand clenches once; a slow push in with small amplitude from chest height toward the pocket.
+6.00–12.00s. His face half in shadow, lips barely moving, and the tall man with a low, restrained voice (S1) murmurs almost to himself: &quot;This street will not be quiet tonight.&quot; static camera. In the hushed back room, a muffled steam whistle sounds once deep in the fog off screen and no one answers it; static camera on the stillness.
+12.00–20.00s. The extreme close framing holds on the green-tarnished brass clasp, the young woman's arms wrapped around the case edge; a slow push in with small amplitude as fog creeps across the frame, and the young woman with a cold, steady voice (S1) says in an off-screen voiceover: &quot;Nobody touches it. In the county town, it speaks for me.&quot; while her lips remain completely closed. The clasp glints once, and in the blurred distance the door lantern shrinks to a bean of yellow light and dies; static camera, leaving the dull glint as the last bright point in the frame.
+
+Sound: One dry laugh shakes the counter once over water ticking under the wall in a slow rhythm. Fabric creaks faintly under the clenching hand, water passes below in a low wash. Water passes below in a low wash; the murmured line barely lifts above it. A distant muffled steam whistle rolls once through the fog, then the back room holds its hush. Water slides under the wall beneath the fading whistle's echo, leather creaks under tightening arms, and the back room holds its hush. Water slides under the wall as the last echo thins, and the back room holds its hush when the distant light dies.
+Music: A single sustained low cello tone at a very slow tempo, fading before the end. Sparse low strings and a single soft piano note at a slow tempo, thinning to silence as the light dies.">复制</button>
+    </div>
+    <pre class="pp on">Create a 20-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.
+
+Keep the same setting, people, wardrobe and lighting consistent throughout the shot.
+
+0.00–6.00s. From inside the back room, the old shopkeeper's back shakes once with a short laugh he does not turn around for; static camera while water ticks under the wall in a slow rhythm. Holding the framing, the fabric over his chest pocket tightens as the hidden right hand clenches once; a slow push in with small amplitude from chest height toward the pocket.
+6.00–12.00s. His face half in shadow, lips barely moving, and the tall man with a low, restrained voice (S1) murmurs almost to himself: &quot;This street will not be quiet tonight.&quot; static camera. In the hushed back room, a muffled steam whistle sounds once deep in the fog off screen and no one answers it; static camera on the stillness.
+12.00–20.00s. The extreme close framing holds on the green-tarnished brass clasp, the young woman's arms wrapped around the case edge; a slow push in with small amplitude as fog creeps across the frame, and the young woman with a cold, steady voice (S1) says in an off-screen voiceover: &quot;Nobody touches it. In the county town, it speaks for me.&quot; while her lips remain completely closed. The clasp glints once, and in the blurred distance the door lantern shrinks to a bean of yellow light and dies; static camera, leaving the dull glint as the last bright point in the frame.
+
+Sound: One dry laugh shakes the counter once over water ticking under the wall in a slow rhythm. Fabric creaks faintly under the clenching hand, water passes below in a low wash. Water passes below in a low wash; the murmured line barely lifts above it. A distant muffled steam whistle rolls once through the fog, then the back room holds its hush. Water slides under the wall beneath the fading whistle's echo, leather creaks under tightening arms, and the back room holds its hush. Water slides under the wall as the last echo thins, and the back room holds its hush when the distant light dies.
+Music: A single sustained low cello tone at a very slow tempo, fading before the end. Sparse low strings and a single soft piano note at a slow tempo, thinning to silence as the light dies.</pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 4 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Back Room（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Silas（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Cole（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Mira（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片5 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片6 = Old Wooden Case（设定图待出图后挂载） — 仅提供道具外形与材质，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+店堂里：后来的男人在画面右侧转身面向左侧的沉默男子，两人相距约一臂；沉默男子靠墙坐，脸朝门框外的雾，右手在大衣口袋里。老店工在画面深处的柜台。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（全景，固定镜头）
+【0.00s-6.00s】固定镜头，从店堂里望向柜台，老掌柜的背影轻轻一抖，鼻腔里一声短促的气音，没有回头，铺底的水声一下一下；镜头小幅缓推，从胸口高度推向胸前的口袋，布料随着藏在里面的手攥紧而绷了一下；台词：正嘴状态（嘴巴正常闭合，不说话）。
+HARD CUT
+Shot 2（特写，固定镜头）
+【6.00s-12.00s】固定镜头，长大衣男子半张脸隐在阴影里，嘴唇几乎不动，压低声音音量低到只剩气声；固定镜头，店堂里三个人都一动不动，雾深处闷闷传来一声汽笛，谁也没有接话；台词：&quot;This street will not be quiet tonight.&quot;；音效：雾深处一声闷闷的汽笛。
+HARD CUT
+Shot 3（大特写，推镜）
+【12.00s-20.00s】镜头小幅缓推，贴近木匣上泛着绿锈的锁扣，年轻女子的双臂紧紧环着箱沿，雾从边缘漫进画面，她始终没有开口；固定镜头，锁扣闪了一下光，远处虚掉的背景里店门的灯缩成豆大的一点黄光，随即熄灭，锁扣的暗光成了画面里最后的亮点；台词：画外音&quot;Nobody touches it. In the county town, it speaks for me.&quot;；光影：远处一点暖黄灯光熄灭后只剩锁扣的冷光。
+
+[声音设计]
+环境音：店门在缓慢的起伏里低低作响，耸肩时一声短促的出气，柜台传来一声干笑，铺底的水一下一下耐心地敲着；攥紧的手让大衣布料轻轻一响，铺底下流水低低地涌过，远处一声闷住的汽笛在雾里滚过；渐弱的汽笛回声下流水滑过铺底，收紧的手臂让皮面轻轻作响，远处的灯熄灭时店堂一片寂静
+关键音效：雾深处一声闷闷的汽笛
+配乐：一个持续的低音大提琴长音，速度很慢，结束前淡出；稀疏的低音弦乐和一个轻柔的钢琴单音，慢速，随灯灭逐渐归于无声
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+    <pre class="pp">[STYLE LOCK]
+① 时代与地点：1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光
+② 色调：低饱和冷蓝灰，深阴影，肤色略暖，无暖色补光
+③ 质感：35mm 胶片颗粒，浅景深，柔和自然光
+④ 电影质感锁定：Live action, not animation, not CGI, not game engine. Physical camera, anamorphic lens, shallow depth of field, 180-degree shutter angle, 24fps cinematic motion blur
+⑤ 物理照明锁定：Practical light only——画面内每盏光都有物理来源（窗、灯、天光），无无源环境光
+⑥ 人物运动物理：所有运动有惯性与重量，布料随质量与空气阻力，无匀速滑行
+⑦ 场景特定物理：水、雾、尘、烟按真实物理扩散与沉降，无漂浮感
+⑧ 人物声明：严格 4 人（只此数人），无任何额外人物
+
+[参考图锚定]
+@图片1 = Back Room（设定图待出图后挂载） — 仅提供场景空间结构与光照（空场参考，人物不进参考图），以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片2 = Silas（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片3 = Cole（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片4 = Mira（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片5 = Pell（设定图待出图后挂载） — 仅提供同一角色的四视角定妆参考（character sheet）——面部、发型、体型与服装，状态差异归正文，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+@图片6 = Old Wooden Case（设定图待出图后挂载） — 仅提供道具外形与材质，以该图为准；机位由正文定义（camera angle defined by the shot text only），禁止复刻参考图角度。
+
+[空间与站位声明]
+店堂里：后来的男人在画面右侧转身面向左侧的沉默男子，两人相距约一臂；沉默男子靠墙坐，脸朝门框外的雾，右手在大衣口袋里。老店工在画面深处的柜台。
+GEO：本段发生在同一地板平面上，左右以镜头视角为准；不跨空间跳切。
+
+[CLIP 正文]
+Shot 1（全景，固定镜头）
+起始：固定镜头，从店堂里望向柜台，老掌柜的背影轻轻一抖，鼻腔里一声短促的气音，没有回头，铺底的水声一下一下；
+末态：镜头小幅缓推，从胸口高度推向胸前的口袋，布料随着藏在里面的手攥紧而绷了一下
+台词：正嘴状态（嘴巴正常闭合，不说话）
+HARD CUT
+Shot 2（特写，固定镜头）
+起始：固定镜头，长大衣男子半张脸隐在阴影里，嘴唇几乎不动，压低声音音量低到只剩气声；
+末态：固定镜头，店堂里三个人都一动不动，雾深处闷闷传来一声汽笛，谁也没有接话
+台词：&quot;This street will not be quiet tonight.&quot;；音效：雾深处一声闷闷的汽笛
+HARD CUT
+Shot 3（大特写，推镜）
+起始：镜头小幅缓推，贴近木匣上泛着绿锈的锁扣，年轻女子的双臂紧紧环着箱沿，雾从边缘漫进画面，她始终没有开口；
+末态：固定镜头，锁扣闪了一下光，远处虚掉的背景里店门的灯缩成豆大的一点黄光，随即熄灭，锁扣的暗光成了画面里最后的亮点
+台词：画外音&quot;Nobody touches it. In the county town, it speaks for me.&quot;；光影：远处一点暖黄灯光熄灭后只剩锁扣的冷光
+
+[声音设计]
+环境音：店门在缓慢的起伏里低低作响，耸肩时一声短促的出气，柜台传来一声干笑，铺底的水一下一下耐心地敲着；攥紧的手让大衣布料轻轻一响，铺底下流水低低地涌过，远处一声闷住的汽笛在雾里滚过；渐弱的汽笛回声下流水滑过铺底，收紧的手臂让皮面轻轻作响，远处的灯熄灭时店堂一片寂静
+关键音效：雾深处一声闷闷的汽笛
+配乐：一个持续的低音大提琴长音，速度很慢，结束前淡出；稀疏的低音弦乐和一个轻柔的钢琴单音，慢速，随灯灭逐渐归于无声
+
+[NEGATIVE]
+1. subtitles, captions, on-screen text, watermarks（无字幕、无文字、无水印）
+2. duplicate identical characters（双胞胎/复制人）
+3. blurry（模糊）
+4. low quality（低画质）
+5. distorted anatomy（肢体扭曲）
+6. extra fingers（多余手指）
+7. text overlay（文字叠加）
+8. watermark（水印）</pre>
+  </div>
+  <ol class="cuts">
+<li class="cut">
+  <div class="cut-h">
+    <b>#1</b>
+    <span class="cut-t">0.00s 起 · 6s</span>
+    <span class="cut-sc">全景 · Static Shot</span>
+    <span class="chip">Silas</span><span class="chip">Cole</span>
+    
+  </div>
+  <p class="scomp">35mm 广角，深景深 · 店内 + 平视望向柜台 · 机位右前方 45° · 框架构图 · 视线 前方街口 · 焦点 锁定老掌柜背影 · 稳定</p>
+  <p class="sact">Silas在柜台笑了一声，没回头。檐雨在门外一下一下，像谁在数着开市的时辰。</p><p class="sact">Cole从头到尾没看这场热闹，可他口袋里的右手，攥紧了一下。</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#2</b>
+    <span class="cut-t">6.00s 起 · 6s</span>
+    <span class="cut-sc">特写 · Static Shot</span>
+    <span class="chip">Cole</span><span class="chip">Mira</span><span class="chip">Pell</span>
+    
+  </div>
+  <p class="scomp">85mm 长焦，浅景深 · 长大衣男子 + 平视正侧面 · 机位正前方 · 三分法 · 视线 门外的雾 · 焦点 锁定长大衣男子嘴唇 · 稳定</p>
+  <p class="sline"><b>Cole</b>This street will not be quiet tonight.</p><p class="sact">汽笛在雾深处闷闷响了一声，没人接话。</p>
+</li>
+<li class="cut">
+  <div class="cut-h">
+    <b>#3</b>
+    <span class="cut-t">12.00s 起 · 8s</span>
+    <span class="cut-sc">大特写 · Push In</span>
+    <span class="chip">Mira</span>
+    <span class="chip prop">Old Wooden Case</span>
+  </div>
+  <p class="scomp">100mm 微距，极浅景深 · 木匣锁扣 + 平视 · 机位左后方 45° · 中心构图 · 视线 年轻女子低头看着木匣 · 焦点 锁定锁扣 · 稳定</p>
+  <p class="sline"><b>画外音</b>Nobody touches it. In the county town, it speaks for me.</p><p class="sact">雾从门框漫进来，木匣上的锁扣绿锈在昏光里一闪。店门的灯缩成一粒黄豆，灭了。</p>
+</li>
+  </ol>
+  
+</article>
+    </div>
+  </div>
+  <button class="shmore">▾ 展开全部段</button>
+</section>
+</section>
+
+<section class="top-sec" id="sec-dialogue">
+  <div class="sec-h"><span class="no">02</span><h2>配音对齐单</h2><span class="note">自动汇总 · TTS 音频对到哪一段</span></div>
+  <table><thead><tr><th>段 · 切</th><th>说话人</th><th>台词</th><th>台词秒数</th></tr></thead>
+  <tbody>
+<tr><td><a href="#seg-E01-01">E01-01</a> #2</td><td>Silas</td><td class="serif">The shop opens at dawn. Mind the step, the stone is wet.</td><td>4</td></tr>
+<tr><td><a href="#seg-E01-01">E01-01</a> #2</td><td>Pell</td><td class="serif">Wait for Pell! Rushing through this fog, you lose half your breath.</td><td>4</td></tr>
+<tr><td><a href="#seg-E01-01">E01-01</a> #3</td><td>Silas</td><td class="serif">Pell, your rent is worth more than your talk.</td><td>3</td></tr>
+<tr><td><a href="#seg-E01-02">E01-02</a> #1</td><td>Pell</td><td class="serif">Damn right. My living is worth more than my pride.</td><td>3.3</td></tr>
+<tr><td><a href="#seg-E01-02">E01-02</a> #2</td><td>Silas</td><td class="serif">Heavy case? Set it on the counter. If it falls, I will not pick it up.</td><td>5.3</td></tr>
+<tr><td><a href="#seg-E01-02">E01-02</a> #2</td><td>Mira</td><td class="serif">No need. It stays with me.</td><td>2</td></tr>
+<tr><td><a href="#seg-E01-02">E01-02</a> #3</td><td>Silas</td><td class="serif">Come in. Wipe your feet.</td><td>1.7</td></tr>
+<tr><td><a href="#seg-E01-03">E01-03</a> #1</td><td>Pell</td><td class="serif">First time in this shop, miss? I can always tell.</td><td>3.3</td></tr>
+<tr><td><a href="#seg-E01-03">E01-03</a> #2</td><td>Pell</td><td class="serif">Kin waiting in town, or a lodging house? Pell knows every door.</td><td>4</td></tr>
+<tr><td><a href="#seg-E01-03">E01-03</a> #3</td><td>Mira</td><td class="serif">Just let me pass. No trouble, please.</td><td>2.3</td></tr>
+<tr><td><a href="#seg-E01-03">E01-03</a> #3</td><td>Pell</td><td class="serif">Hey, no formality indoors. Give me the case, it rides steady on the shelf.</td><td>4.7</td></tr>
+<tr><td><a href="#seg-E01-04">E01-04</a> #1</td><td>Silas</td><td class="serif">Rule in this shop: no asking where you are from, no touching luggage.</td><td>4.3</td></tr>
+<tr><td><a href="#seg-E01-04">E01-04</a> #1</td><td>Pell</td><td class="serif">Yes, yes, Pell talks too much, too much.</td><td>2.7</td></tr>
+<tr><td><a href="#seg-E01-04">E01-04</a> #2</td><td>Pell</td><td class="serif">Silas, this fog is wicked today. Will the delivery get through?</td><td>3.7</td></tr>
+<tr><td><a href="#seg-E01-04">E01-04</a> #3</td><td>Silas</td><td class="serif">Forty years in this shop. There is no order I have not filled.</td><td>4.3</td></tr>
+<tr><td><a href="#seg-E01-04">E01-04</a> #3</td><td>Pell</td><td class="serif">This gentleman is a stranger. Off to the county town too?</td><td>3.7</td></tr>
+<tr><td><a href="#seg-E01-04">E01-04</a> #4</td><td>Pell</td><td class="serif">Fine. A shop full of mutes, and I am the only one with a mouth.</td><td>5</td></tr>
+<tr><td><a href="#seg-E01-05">E01-05</a> #2</td><td>Cole</td><td class="serif">This street will not be quiet tonight.</td><td>2.3</td></tr>
+<tr><td><a href="#seg-E01-05">E01-05</a> #3</td><td>画外音</td><td class="serif">Nobody touches it. In the county town, it speaks for me.</td><td>3.7</td></tr>
+  </tbody></table>
+</section>
+
+<section class="top-sec" id="sec-gates">
+  <div class="sec-h"><span class="no">03</span><h2>质量门</h2></div>
+  <ul class="gate">
+  <li class="ok"><span class="m">✓</span><span>剧本节拍被恰好一次、按顺序、连续认领（分镜级）</span></li>
+  <li class="ok"><span class="m">✓</span><span>每段 0 &lt; 总秒数 ≤ 30（一次生成的上限）</span></li>
+  <li class="ok"><span class="m">✓</span><span>每段 1–4 个分镜（镜间 HARD CUT，同一次生成里完成）</span></li>
+  <li class="ok"><span class="m">✓</span><span>每个分镜 3–8 秒</span></li>
+  <li class="ok"><span class="m">✓</span><span>认领节拍的台词装得进分镜秒数</span></li>
+  <li class="ok"><span class="m">✓</span><span>每集总时长在剧本目标 ±15% 内</span></li>
+  <li class="ok"><span class="m">✓</span><span>单个分镜同框 ≤ 3 人，超了必须带拆解说明</span></li>
+  <li class="ok"><span class="m">✓</span><span>段号 E01-01 格式、按顺序连号</span></li>
+  <li class="ok"><span class="m">✓</span><span>景别是枚举值（中文景别词不再往分镜里写——本管线不出分镜图）</span></li>
+  <li class="ok"><span class="m">✓</span><span>景别与正文所见范围一致（远景写轮廓、近景写细节）</span></li>
+  <li class="ok"><span class="m">✓</span><span>运镜用词表枚举，且以 MAGI 口语写法出现在自己的时间段段落里</span></li>
+  <li class="ok"><span class="m">✓</span><span>MAGI 首行时长画幅声明与时间段行由分镜结构推导逐字对账，Sound 行必须在</span></li>
+  <li class="ok"><span class="m">✓</span><span>认领节拍的台词逐字进 MAGI 提示词的引号（填 cut.dialogue 时按 dialogue 版对账）</span></li>
+  <li class="ok"><span class="m">✓</span><span>MAGI 提示词语言与设定一致（promptLang=en，正文全英文）</span></li>
+  <li class="ok"><span class="m">✓</span><span>视频提示词不含角色名（MAGI 正文与 Seedance 镜头正文）</span></li>
+  <li class="ok"><span class="m">✓</span><span>空间与站位声明（blocking）不写角色名——它会被原样拼进 Seedance</span></li>
+  <li class="ok"><span class="m">✓</span><span>剧本内部编号（C0x/P0x）不混进提示词文本——不依赖 cast，没 cast 也拦</span></li>
+  <li class="ok"><span class="m">✓</span><span>相邻镜在景别／运镜／机位里至少变 2 项；中景后不许接中景</span></li>
+  <li class="ok"><span class="m">✓</span><span>情绪不写词：开心／紧张／微笑等一律拆成具体的肌肉与身体动作</span></li>
+  <li class="ok"><span class="m">✓</span><span>不写比喻（像／仿佛／犹如／like／as if），只写物理事实</span></li>
+  <li class="ok"><span class="m">✓</span><span>不写衣物（服装归 cast 设定图），提示词里不描述穿搭</span></li>
+  <li class="ok"><span class="m">✓</span><span>不写眼色（瞳孔颜色／眼里闪过）</span></li>
+  <li class="ok"><span class="m">✓</span><span>提示词正文不提参考图／首帧／图片编号（构图靠文字与 blocking）</span></li>
+  <li class="ok"><span class="m">✓</span><span>构图量化字段齐全（每段 blocking；每镜焦距／机位／构图／视线落点／焦点／稳定性）</span></li>
+  <li class="ok"><span class="m">✓</span><span>Seedance 镜头正文中文非空，不写时间、镜头编号、图片引用和协议符号</span></li>
+  <li class="ok"><span class="m">✓</span><span>场次／人物／道具对账剧本</span></li>
+  <li class="ok"><span class="m">✓</span><span>分镜里的人物在 cast.json 里（给了 cast 才查，查不到说明 json 与 cast 脱节）</span></li>
+</ul>
+  <p class="gsum">全部通过</p>
+</section>
+
+<p class="foot">分镜由模型依据剧本切分：段 = 一次生成调用 = 2–30 秒，段内 1–4 镜，镜间 HARD CUT；镜内不切换，需要换镜就段内切，段落之间靠剪辑拼接。本管线不出分镜图，构图靠走位、构图量化字段与镜头正文交代。对齐指令、秒数、台词、提示词纪律全部由脚本确定性对账。</p>
+</div>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script type="application/json" id="storyboard-data">{"source":"The Ledger","aspectRatio":"16:9","params":{"maxSegmentSeconds":30,"minCutSeconds":3,"maxCutSeconds":8,"maxCuts":4,"maxOnScreen":3,"tolerance":0.15},"episodes":[{"ep":1,"segments":[{"id":"E01-01","sceneIndex":1,"cuts":[{"beats":[1,2],"seconds":6,"size":"medium","camera":"Tracking Shot","characters":["C01","C03"],"props":["P01"],"anchor":"赶路的人不敢停，也不敢回头","shot":"镜头从背后平稳跟随一名身形清瘦的年轻女子，她双臂把Old Wooden Case紧紧搂在胸前，沿泥泞街快步小跑，鞋底踏过积水溅起水花，背影渐渐被浓雾吞没；固定镜头远望，店门从浓雾里慢慢显出轮廓，柜台蹲着一个人影，缩成一小团深色剪影，烟锅一点红光在雾里明灭","lens":"35mm 广角，中景深","cameraPosition":"年轻女子 + 背后平视跟随 · 机位左前方 45°","composition":"中心构图","eyeline":"前方雾中","focus":"锁定年轻女子背影与怀中木匣","stability":"slight-shake","sfx":"远处梆子声闷闷响两下"},{"beats":[3,5],"seconds":8,"size":"wide","camera":"Static Shot","characters":["C03","C04"],"props":[],"anchor":"她先撞上的是人，不是墙","shot":"固定镜头，老掌柜从柜台站起身，一手拢在嘴边，扯着嗓子不急不躁地朝雾里的街上吆喝；镜头平稳跟随一名挑着货担的中年货郎，他气喘吁吁地沿湿滑门槛快步赶来，扁担随脚步上下颤动，边走边扬声招呼","lens":"35mm 广角，中景深","cameraPosition":"老掌柜 + 平视正侧面 · 机位右前方 45°","composition":"三分法","eyeline":"街上雾中","focus":"锁定老掌柜上半身","stability":"stable"},{"beats":[6,7],"seconds":6,"size":"medium","camera":"Static Shot","characters":["C03","C04"],"props":[],"anchor":"他指的不是路，是屋里","shot":"固定镜头，一名中年货郎挑着货担跨上店门，一名老掌柜顺势伸手搭住扁担，两人合力把货担缓缓放进店堂；固定镜头，老掌柜站在店堂入口，旱烟叼在嘴里没拿下来，面朝店内慢悠悠开口，语气干巴巴的","lens":"50mm 标准，中景深","cameraPosition":"双人 + 平视侧面 · 机位正前方","composition":"三分法","eyeline":"脚下的货担","focus":"锁定两人交接货担的手","stability":"stable","sfx":"货筐落地，小铜铃轻响一声"}],"blocking":"开场只有年轻女子一人：她在画面中央偏右，背对镜头沿石板街向前跑，前方约三十步外是还没露出雾的店门。老店工在店门尽头的柜台，后来的男人随后从门槛远端赶来，两人不在同一画面。","soundscape":"雾里石板街上急促的脚步踩着积水，檐水轻拍店门木桩，远处梆子敲了两下，随后门槛上货筐晃动的声响由远及近；货筐落进店堂时吱嘎作响，小铜铃轻轻一响，木头闷声相碰，湿门槛上传来缓慢小心的脚步声","music":"极慢速度的低音弦乐持续音，几乎贴着寂静","h3Prompt":"Create a 20-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–6.00s. In thick opening fog, a young woman runs along a muddy streetside path, hanging shop signs and puddles at her feet, an old leather suitcase hugged tight against her chest; a tracking shot follows her from behind, the door not yet in sight as the fog swallows her silhouette. In an extreme wide view, the run ends and the wooden door finally emerges from the fog, the old shopkeeper squatting at the counter of the shop as a faint silhouette with his pipe ember glowing through the mist; static camera as distant watchman clappers knock, muffled by the fog.\n6.00–14.00s. In a close view, the shopkeeper stands at the counter with one hand cupped to his mouth, static camera, and the weathered old shopman with a loud, coarse, unhurried voice (S1) calls toward the street: \"The shop opens at dawn. Mind the step, the stone is wet.\" A tracking shot follows the middle-aged peddler with a bright, breathless voice (S2) hurrying along the doorstep under a loaded shoulder pole, shouting: \"Wait for Pell! Rushing through this fog, you lose half your breath.\"\n14.00–20.00s. The counter edge view holds as the middle-aged peddler steps aboard with his loaded shoulder pole and the old shopkeeper lends a hand, the two of them setting the load down into the back room together; static camera as the baskets settle. On board, the shopkeeper stands by the back room entrance facing into the back room, pipe still in his teeth; static camera as the weathered old shopman with a coarse, dry-humored voice (S1) says toward the inside: \"Pell, your rent is worth more than your talk.\"\n\nSound: Rapid running footsteps splash along a wet streetside path through fog-damped silence, wind sighs softly along the eaves. The brass bell knock twice in the far distance, muffled by the fog, over fog-damped silence and the soft hiss of rain along the eaves. Fog-damped silence holds over the soft hiss of rain along the eaves; the coarse unhurried call carries dry and close across the street. Rattling baskets and hurried footsteps thud along the wet doorstep through fog-damped silence, rain ticking off the eaves. Baskets creak softly as the load settles onto the back room floor with a light chime of small brass bells, wood knocks gently. Slow careful footsteps creak along the wet doorstep, and the door creaks softly on its hinge under fog-damped quiet.\nMusic: Sustained low strings at a very slow tempo, barely above silence."},{"id":"E01-02","sceneIndex":1,"cuts":[{"beats":[8,9],"seconds":8,"size":"close","camera":"Push In","characters":["C04","C01"],"props":["P01"],"anchor":"她在藏东西，肩膀先出卖了她","shot":"固定镜头，中年货郎坐在长凳上，一手拍着身边的货筐，嘴角向两侧提起、眼周挤出一圈细纹地回话；镜头小幅缓推，一名身形清瘦的年轻女子最后一个踏上湿滑的门槛，Old Wooden Case抱在怀里，推近到她攥着箱沿、用力到发白的指节","lens":"50mm 标准，中浅景深","cameraPosition":"中年货郎 + 平视正面 · 机位右后方 45°","composition":"三分法","eyeline":"店堂入口的老掌柜","focus":"锁定中年货郎上半身","stability":"stable"},{"beats":[10,11],"seconds":8,"size":"medium","camera":"Static Shot","characters":["C01","C03"],"props":["P01"],"anchor":"让路是假，留人是真","shot":"固定镜头，老掌柜低头一圈圈盘着麻绳，眼皮都没抬，随口撂下一句；旁边抱着木匣的年轻女子站着没动；镜头小幅缓推，年轻女子双臂把木匣又收紧一些，下巴微抬，声音很轻却不留商量地回答","lens":"50mm 标准，中景深","cameraPosition":"双人 + 平视侧面 · 机位左前方 45°","composition":"三分法","eyeline":"老掌柜看麻绳，年轻女子看老掌柜","focus":"锁定老掌柜手中的麻绳","stability":"stable"},{"beats":[12,13],"seconds":6,"size":"wide","camera":"Static Shot","characters":["C03"],"props":[],"anchor":"柜台上的人比雾更难看清","shot":"固定镜头，老掌柜看了她一眼没有说话，转身把门板拖进店；镜头缓缓拉开，老掌柜把掸子往街上一点，扬声招呼坐稳，店门朝街缓缓推开，店门的灯笼慢慢隐进雾里","lens":"35mm 广角，中景深","cameraPosition":"柜台 + 平视侧面 · 机位右前方 45°","composition":"对角线构图","eyeline":"老掌柜先看年轻女子，再看门槛","focus":"锁定老掌柜","stability":"stable"}],"blocking":"开场在店门边：后来的男人挑着货担在画面左侧踏进店，老店工在右侧伸手去接担子，两人相距约一步，都面朝店堂入口。年轻女子此时还在街上，最后一镜才上门槛。","soundscape":"货筐落进店堂时吱嘎作响，小铜铃轻轻一响，木头闷声相碰，湿门槛上传来缓慢小心的脚步声；麻绳纤维擦过店门，掸子点地一声闷响后沉沉一撑，门槛木板被拖进店","music":"稀疏的低音弦乐慢速淡入，几拍后又淡出","h3Prompt":"Create a 22-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–8.00s. Seated in the back room beside his baskets, the grinning peddler pats them, and the middle-aged peddler with a bright, boastful voice (S2) laughs back over a static camera: \"Damn right. My living is worth more than my pride.\" A young woman in a plain qipao steps onto the wet doorstep with an old leather suitcase hugged to her chest, and a slow push in with small amplitude closes on her whitened knuckles around the case edge.\n8.00–16.00s. Holding the two-figure composition near the counter, the old shopkeeper keeps coiling rope without lifting his eyes; static camera as the weathered old shopman with a flat, indifferent voice (S1) mutters: \"Heavy case? Set it on the counter. If it falls, I will not pick it up.\" In close framing, the young woman tightens both arms around the suitcase, a gentle push in with small amplitude, and the quiet young woman with a soft but unyielding voice (S2) answers: \"No need. It stays with me.\"\n16.00–22.00s. The old shopkeeper gives her one brief glance without a word, then pulls the doorstep aboard; static camera. A slow pull out opens across the dark water as (S1) plants the pole and calls: \"Come in. Wipe your feet.\" — the shop slides forward and the door lantern dissolves into fog.\n\nSound: Basket straps rustle under the patting hand, wood knocks gently, and the wall rocks in a slow gentle rhythm. Slow careful footsteps creak along the wet doorstep, water lapping softly against the doorposts below. Rope fibers rasp over the counter edge, the bamboo pole knocks once and dips with a heavy push, and the doorstep planks are dragged aboard. Rope fibers rasp faintly over the counter edge while the soft unyielding reply falls into a lull, water sliding under the wall. The doorstep planks are dragged aboard in one pull, the bamboo pole knocking once as it dips into the street. The bamboo pole plants hard and dips with a heavy push, the wall slides forward, and water folds away from the counter into the fog.\nMusic: Sparse low strings at a slow tempo fade in for a few seconds and out again."},{"id":"E01-03","sceneIndex":2,"cuts":[{"beats":[1,2],"seconds":8,"size":"medium","camera":"Static Shot","characters":["C02","C04"],"props":[],"anchor":"先到的人先看，后来的人先笑","shot":"固定镜头，昏暗的店堂随水轻轻摇晃，货担占去半条长凳，一名身形高瘦的男子靠着墙坐着，右手揣在口袋里一动不动；固定镜头，中年货郎嘴角提起、眼周挤出细纹，朝过道探过身，自来熟地搭话","lens":"24mm 广角，深景深","cameraPosition":"店堂 + 平视正面 · 机位左后方 45°","composition":"对称构图","eyeline":"长大衣男子望着门外","focus":"锁定长大衣男子","stability":"stable"},{"beats":[3,4],"seconds":8,"size":"close","camera":"Static Shot","characters":["C01","C04"],"props":["P01"],"anchor":"他认出她了","shot":"镜头平稳跟随年轻女子穿过店堂，她没有接话，径直走到离所有人最远的角落坐下，把木匣搁在膝上，双臂环住；固定镜头，中年货郎从长凳上半欠起身，脸颊堆起、眼尾弯下，眼睛却在打量对面，追着又问一句","lens":"35mm 广角，中景深","cameraPosition":"年轻女子 + 侧面平视跟随 · 机位右后方 45°","composition":"引导线构图","eyeline":"店角的空位","focus":"锁定年轻女子和怀中木匣","stability":"slight-shake"},{"beats":[5,6],"seconds":8,"size":"medium","camera":"Push In","characters":["C01","C04"],"props":["P01"],"anchor":"她的手比脸先躲","shot":"固定镜头，年轻女子垂着眼没有抬头，双臂仍环着膝上的木匣，语气平淡地回绝；镜头小幅缓推，中年货郎笑得更开，一边说一边把手伸向年轻女子膝上的木匣，画面随之收紧","lens":"85mm 长焦，浅景深","cameraPosition":"年轻女子 + 平视正面 · 机位左前方 45°","composition":"中心构图","eyeline":"膝上的木匣","focus":"锁定年轻女子面部","stability":"stable"},{"beats":[7,8],"seconds":6,"size":"close","camera":"Static Shot","characters":["C01","C04"],"props":["P01"],"anchor":"绕路是为了靠近","shot":"固定镜头，一只手猛地按住木匣箱盖，把锁扣压在指下，又快又重；画面边缘另一只伸过来的手僵住；固定镜头，满店的闲谈声一下停了，中年货郎的手僵在半空，嘴角的弧度停在半空","lens":"100mm 微距，极浅景深","cameraPosition":"箱盖 + 俯视 30° · 机位右前方 45°","composition":"中心构图","eyeline":"不露脸","focus":"锁定按在箱盖上的手","stability":"stable","sfx":"手掌拍在皮面上的一声闷响"}],"blocking":"昏暗店堂里：沉默男子在画面左侧靠墙坐，右手揣在大衣口袋里；后来的男人坐在右侧，货担占了半条长凳，两人相隔约一臂。门框在画面深处，年轻女子从那里进来。","soundscape":"店门随水缓慢吱呀，铺底下水流滑过，货担绳索窸窣，甲板上轻轻的脚步声后长凳一响；长凳被起身带得一刮，窄店堂里衣料窸窣，店门继续在流水上缓缓吱呀；手掌拍在皮面上的清脆一声划破店堂，随即一片寂静，柜台掸子一下下入水、滴水","music":"","h3Prompt":"Create a 30-second 4-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–8.00s. The dim back room holds: goods baskets hog half a bench while the tall man leans against the wall, right hand buried in his pocket, completely still; static camera as the back room rocks gently. The grinning peddler leans toward the aisle, static camera, and the middle-aged peddler with a bright, over-familiar voice (S1) asks: \"First time in this shop, miss? I can always tell.\"\n8.00–16.00s. A tracking shot follows the young woman crossing to the farthest corner seat without answering, settling the old leather suitcase on her knees and folding both arms around it. The close framing holds on the peddler half risen from his bench; static camera as the peddler with a warm, pushy voice (S1) presses: \"Kin waiting in town, or a lodging house? Pell knows every door.\"\n16.00–24.00s. In a reverse close-up, the young woman keeps her eyes lowered over a static camera, and the quiet young woman with a flat, guarded voice (S2) replies: \"Just let me pass. No trouble, please.\" His hand starts toward the suitcase on her knees while a slow push in with small amplitude tightens the frame, and (S1) the corners of his mouth pull wider: \"Hey, no formality indoors. Give me the case, it rides steady on the shelf.\"\n24.00–30.00s. An insert lands hard: the young woman's hand slams down on the suitcase lid, pinning the brass clasp under her fingers — fast and hard; static camera on the impact. The back room chatter dies, the peddler's reaching hand hangs frozen mid-air and the corners of his mouth stop mid-pull; static camera.\n\nSound: The wall creaks in a slow rhythm over water sliding beneath the boards, basket straps rustle once. The wall creaks in a slow rhythm over water sliding beneath the boards; the over-familiar voice sits close and bright above it. Footsteps knock softly across the floor before a bench creaks under the settling suitcase and her weight. A bench scrapes as he rises, clothes rustle in the narrow back room, and the wall keeps its slow creak over passing water. Clothes rustle faintly in the narrow back room, the wall keeps its slow creak over passing water. Clothes rustle as the reaching hand crosses the aisle, the wall keeps its slow creak over passing water. A flat sharp slap of palm on leather cuts through the back room followed by a sudden hush. A sudden hush holds after the slap; the bamboo pole dips and drips in a steady cycle at the counter.\nMusic: "},{"id":"E01-04","sceneIndex":2,"cuts":[{"beats":[9,10],"seconds":7,"size":"medium","camera":"Static Shot","characters":["C03","C04"],"props":[],"anchor":"碰出来的声音比说话更响","shot":"固定镜头，从门框望向柜台，老掌柜手里的掸子不停，头也不回，不紧不慢地撂下一句规矩；固定镜头，中年货郎讪讪地把手缩回来，点了两下头，挤着赔笑嘟囔","lens":"35mm 广角，深景深","cameraPosition":"门框 + 平视望向柜台 · 机位正前方","composition":"框架构图","eyeline":"前方街口","focus":"锁定柜台掸柜台的老掌柜","stability":"stable"},{"beats":[11,12],"seconds":7,"size":"extreme-wide","camera":"Static Shot","characters":["C04"],"props":[],"anchor":"屋外的雾里有人听见了","shot":"固定镜头远望街心，雾贴着水面走，小铺只是一道暗影，柜台掸柜台的身影一动不动，店堂里一个坐不住的身影在张望；固定镜头，中年货郎坐不住，左右张望了一圈，扭头朝柜台没话找话地喊","lens":"24mm 广角，深景深","cameraPosition":"街口 + 平视远眺 · 机位左后方 45°","composition":"三分法","eyeline":"中年货郎四处张望","focus":"锁定街心的小铺","stability":"stable"},{"beats":[13,14],"seconds":8,"size":"medium","camera":"Static Shot","characters":["C03","C02","C04"],"props":[],"anchor":"他一直在，只是没出声","shot":"固定镜头对着柜台，老掌柜背对镜头，掸子一起一落没有停，头也不回，稳稳地答了一句；固定镜头，中年货郎转向身形高瘦的男子，嘴角堆起、声音放软试探着问，对方的目光仍落在门框外的雾里","lens":"35mm 广角，中景深","cameraPosition":"老掌柜 + 背后平视 · 机位右后方 45°","composition":"中心构图","eyeline":"前方街口","focus":"锁定老掌柜背影","stability":"stable"},{"beats":[15,16],"seconds":7,"size":"close","camera":"Static Shot","characters":["C02","C04"],"props":[],"anchor":"两个老熟人对上了眼","shot":"固定镜头，长大衣男子极轻地点了一下头，眼睛始终没离开门外的雾；固定镜头，中年货郎冲满店的人夸张地耸了耸肩，两手一摊，自讨没趣地叹气","lens":"85mm 长焦，浅景深","cameraPosition":"长大衣男子 + 平视正侧面 · 机位左前方 45°","composition":"三分法","eyeline":"门框外的雾","focus":"锁定长大衣男子的眼睛","stability":"stable"}],"blocking":"年轻女子在画面右侧坐着，木匣在膝上；后来的男人在左侧，手悬在木匣上方约一掌处；老店工在画面深处门框外的柜台，背对店堂掸柜台。","soundscape":"手掌拍在皮面上的清脆一声划破店堂，随即一片寂静，柜台掸子一下下入水、滴水；掸子缓慢均匀地入水出水，雾里闷住的涟漪沿店门散开，货郎挪动身子时货担绳子吱的一声；店门在缓慢的起伏里低低作响，耸肩时一声短促的出气，柜台传来一声干笑，铺底的水一下一下耐心地敲着","music":"","h3Prompt":"Create a 29-second 4-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–7.00s. The view reaches through the opening toward the counter, static camera, and the weathered old shopman with a slow, even voice (S1) says without stopping his pole work: \"Rule in this shop: no asking where you are from, no touching luggage.\" The peddler pulls his hand back and counters his head twice over a static camera, and the peddler with a deflated, placating voice (S2) mutters: \"Yes, yes, Pell talks too much, too much.\"\n7.00–14.00s. The mid-street view holds: fog hugging the street into one gray sheet, the shop a dark sliver, the shopkeeper a still vertical figure at the counter; static camera while the peddler's restless silhouette stirs in the back room. Static camera inside the back room as the peddler with a fidgety, talk-filling voice (S1) calls toward the counter: \"Silas, this fog is wicked today. Will the delivery get through?\"\n14.00–22.00s. At the counter, without turning, over a static camera with the pole rising and falling, the weathered old shopman with an unhurried, granite-steady voice (S2) answers: \"Forty years in this shop. There is no order I have not filled.\" Keeping the back room composition, the peddler turns to the tall man; static camera, and the peddler with a probing, cheerful voice (S1) tries: \"This gentleman is a stranger. Off to the county town too?\"\n22.00–29.00s. In close framing, the tall man gives a single faint nod, eyes never leaving the fog; static camera. The peddler shrugs theatrically to the whole back room, static camera, and the same cheerful voice (S1) sighs: \"Fine. A shop full of mutes, and I am the only one with a mouth.\"\n\nSound: The bamboo pole dips and drips in a steady cycle at the counter while the level voice carries evenly through the hush. The hush holds; a low placating mutter barely lifts over water dripping from the raised pole at the counter. The pole enters and leaves the street in slow even strokes, fog-muffled ripples spread along the wall. The pole enters and leaves the street in slow even strokes, fog-muffled ripples spread along the wall; the fidgety voice carries small and bright across the street. The pole rises and falls in slow steady strokes as the granite-steady answer rolls once across the street. The wall groans softly on a slow swell; the probing voice fades into one dry laugh from the counter over water knocking in a steady patient rhythm. The wall groans softly on a slow swell over water knocking in a steady patient rhythm; the nod passes without a sound. A short huff of breath accompanies the shrug over the wall's slow groan on a gentle swell.\nMusic: "},{"id":"E01-05","sceneIndex":2,"cuts":[{"beats":[17,18],"seconds":6,"size":"wide","camera":"Static Shot","characters":["C03","C02"],"props":[],"anchor":"各走各的，谁也没先回头","shot":"固定镜头，从店堂里望向柜台，老掌柜的背影轻轻一抖，鼻腔里一声短促的气音，没有回头，铺底的水声一下一下；镜头小幅缓推，从胸口高度推向胸前的口袋，布料随着藏在里面的手攥紧而绷了一下","lens":"35mm 广角，深景深","cameraPosition":"店内 + 平视望向柜台 · 机位右前方 45°","composition":"框架构图","eyeline":"前方街口","focus":"锁定老掌柜背影","stability":"stable"},{"beats":[19,20],"seconds":6,"size":"close","camera":"Static Shot","characters":["C02","C01","C04"],"props":[],"anchor":"剩下的人收拾剩下的东西","shot":"固定镜头，长大衣男子半张脸隐在阴影里，嘴唇几乎不动，压低声音音量低到只剩气声；固定镜头，店堂里三个人都一动不动，雾深处闷闷传来一声汽笛，谁也没有接话","lens":"85mm 长焦，浅景深","cameraPosition":"长大衣男子 + 平视正侧面 · 机位正前方","composition":"三分法","eyeline":"门外的雾","focus":"锁定长大衣男子嘴唇","stability":"stable","sfx":"雾深处一声闷闷的汽笛"},{"beats":[21,22],"seconds":8,"size":"extreme-close","camera":"Push In","characters":["C01"],"props":["P01"],"anchor":"故事收在账里，不在人嘴里","shot":"镜头小幅缓推，贴近木匣上泛着绿锈的锁扣，年轻女子的双臂紧紧环着箱沿，雾从边缘漫进画面，她始终没有开口；固定镜头，锁扣闪了一下光，远处虚掉的背景里店门的灯缩成豆大的一点黄光，随即熄灭，锁扣的暗光成了画面里最后的亮点","lens":"100mm 微距，极浅景深","cameraPosition":"木匣锁扣 + 平视 · 机位左后方 45°","composition":"中心构图","eyeline":"年轻女子低头看着木匣","focus":"锁定锁扣","stability":"stable","lighting":"远处一点暖黄灯光熄灭后只剩锁扣的冷光"}],"blocking":"店堂里：后来的男人在画面右侧转身面向左侧的沉默男子，两人相距约一臂；沉默男子靠墙坐，脸朝门框外的雾，右手在大衣口袋里。老店工在画面深处的柜台。","soundscape":"店门在缓慢的起伏里低低作响，耸肩时一声短促的出气，柜台传来一声干笑，铺底的水一下一下耐心地敲着；攥紧的手让大衣布料轻轻一响，铺底下流水低低地涌过，远处一声闷住的汽笛在雾里滚过；渐弱的汽笛回声下流水滑过铺底，收紧的手臂让皮面轻轻作响，远处的灯熄灭时店堂一片寂静","music":"一个持续的低音大提琴长音，速度很慢，结束前淡出；稀疏的低音弦乐和一个轻柔的钢琴单音，慢速，随灯灭逐渐归于无声","h3Prompt":"Create a 20-second 3-shot video in 16:9, HARD CUT between shots, photorealistic, cinematic film still quality.\n\nKeep the same setting, people, wardrobe and lighting consistent throughout the shot.\n\n0.00–6.00s. From inside the back room, the old shopkeeper's back shakes once with a short laugh he does not turn around for; static camera while water ticks under the wall in a slow rhythm. Holding the framing, the fabric over his chest pocket tightens as the hidden right hand clenches once; a slow push in with small amplitude from chest height toward the pocket.\n6.00–12.00s. His face half in shadow, lips barely moving, and the tall man with a low, restrained voice (S1) murmurs almost to himself: \"This street will not be quiet tonight.\" static camera. In the hushed back room, a muffled steam whistle sounds once deep in the fog off screen and no one answers it; static camera on the stillness.\n12.00–20.00s. The extreme close framing holds on the green-tarnished brass clasp, the young woman's arms wrapped around the case edge; a slow push in with small amplitude as fog creeps across the frame, and the young woman with a cold, steady voice (S1) says in an off-screen voiceover: \"Nobody touches it. In the county town, it speaks for me.\" while her lips remain completely closed. The clasp glints once, and in the blurred distance the door lantern shrinks to a bean of yellow light and dies; static camera, leaving the dull glint as the last bright point in the frame.\n\nSound: One dry laugh shakes the counter once over water ticking under the wall in a slow rhythm. Fabric creaks faintly under the clenching hand, water passes below in a low wash. Water passes below in a low wash; the murmured line barely lifts above it. A distant muffled steam whistle rolls once through the fog, then the back room holds its hush. Water slides under the wall beneath the fading whistle's echo, leather creaks under tightening arms, and the back room holds its hush. Water slides under the wall as the last echo thins, and the back room holds its hush when the distant light dies.\nMusic: A single sustained low cello tone at a very slow tempo, fading before the end. Sparse low strings and a single soft piano note at a slow tempo, thinning to silence as the light dies."}]}],"_meta":{"world":"1930 年代民国·江南旧书铺清晨，临街门面，雾与灰蓝晨光"}}</script>
+<script>
+const L = {"copied":"已复制","failed":"复制失败","show":"▾ 展开全部段","hide":"▴ 收起"};
+
+// 分集分镜表：段卡区默认最多 760px。不超高的集直接放开；超高的集点开/收起
+document.querySelectorAll('.shmore').forEach((btn) => {
+  const zone = btn.previousElementSibling;
+  if (zone.scrollHeight <= 780) {
+    zone.classList.remove('clip');
+    btn.remove();
+    return;
+  }
+  btn.addEventListener('click', () => {
+    const clipped = zone.classList.toggle('clip');
+    btn.textContent = clipped ? L.show : L.hide;
+    if (clipped) zone.closest('.ep').scrollIntoView({ block: 'nearest' });
+  });
+});
+
+// 点图放大（批次场景图 / 辅助图缩略）
+const lb = document.getElementById('lightbox');
+document.addEventListener('click', (e) => {
+  const img = e.target.closest('img.aux-in');
+  if (img) {
+    lb.querySelector('img').src = img.src;
+    lb.classList.add('on');
+    return;
+  }
+  if (e.target.closest('#lightbox')) lb.classList.remove('on');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') lb.classList.remove('on');
+});
+
+// 提示词面板：MAGI / Seedance 页签，复制键复制当前激活的那一份
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.ptab');
+  if (!tab) return;
+  const panel = tab.closest('.ppanel');
+  const i = Number(tab.dataset.i);
+  panel.querySelectorAll('.ptab').forEach((b, k) => b.classList.toggle('on', k === i));
+  panel.querySelectorAll('.pp').forEach((pre, k) => pre.classList.toggle('on', k === i));
+  panel.querySelector('.pp-h .copy').dataset.copy = panel.querySelectorAll('.pp')[i].textContent;
+});
+
+// 复制提示词
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.copy');
+  if (!btn) return;
+  e.preventDefault();
+  const label = btn.textContent;
+  try {
+    await navigator.clipboard.writeText(btn.dataset.copy);
+    btn.textContent = L.copied;
+    btn.dataset.done = '1';
+  } catch {
+    btn.textContent = L.failed;
+  }
+  setTimeout(() => { btn.textContent = label; delete btn.dataset.done; }, 1600);
+});
+
+// 导出：报告自己带着完整的 storyboard.json，下载的是它原样
+document.querySelector('.expo').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  const url = URL.createObjectURL(
+    new Blob([document.getElementById('storyboard-data').textContent], { type: 'application/json' }),
+  );
+  const a = Object.assign(document.createElement('a'), { href: url, download: btn.dataset.name });
+  a.click();
+  // 别立刻回收——Safari 会抢在下载读完之前撤掉 blob
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+});
+</script>
+</body></html>

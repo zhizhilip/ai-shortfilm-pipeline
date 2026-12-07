@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "note": "视频平台档案：每个平台一套尺寸、时长与约束口径。单条上限 30 秒、负面 3–8 条。",
+  "magi": {
+    "protocol": "magi",
+    "name": "MAGI-2",
+    "promptLang": "en",
+    "durationSeconds": [2, 30],
+    "aspectRatios": ["16:9", "9:16"],
+    "referenceImages": true,
+    "firstFramePinned": false,
+    "onePromptPerSegment": true,
+    "soundSyntax": "Sound: 环境层（低频、距离）— 逐拍事件层（贴动作）— 人声层（引号台词语调）— 音乐层（乐器、速度、有没有）",
+    "notes": "一条提示词 = 一段视频（2–30 秒）。首行时长画幅声明、时间段行都由分镜结构推导，逐字对账；台词原样进引号。本管线不钉首帧、不出分镜图。"
+  },
+  "seedance": {
+    "protocol": "seedance",
+    "name": "Seedance 2.5",
+    "promptLang": "zh",
+    "durationSeconds": [2, 30],
+    "aspectRatios": ["16:9", "9:16", "21:9"],
+    "referenceImages": true,
+    "firstFramePinned": false,
+    "mountScheme": ["场景", "人物", "道具", "其他"],
+    "negativeRange": [3, 8],
+    "soundSyntax": "台词：\"原句\"；音效：……；配乐：……（无台词写正嘴状态）",
+    "notes": "单条上限 30 秒、单镜 3–8 秒、负面 3–8 条。分镜路径：镜头正文 + 设定图（场景 → 人物 → 道具），不传分镜图；逐镜正文写通用身份，不写角色名。"
+  },
+  "generic": {
+    "protocol": "generic",
+    "name": "通用视频模型",
+    "promptLang": "en",
+    "durationSeconds": [2, 30],
+    "aspectRatios": ["16:9", "9:16"],
+    "referenceImages": true,
+    "firstFramePinned": false,
+    "notes": "未挂平台档案时的兜底口径。只写“主体 + 动作 + 场景 + 镜头 + 光照”，按平台限制自行裁剪。"
+  }
+}

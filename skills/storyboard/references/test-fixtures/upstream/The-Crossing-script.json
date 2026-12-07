@@ -1,0 +1,1098 @@
+{
+  "source": "The Ledger",
+  "episodes": [
+    {
+      "ep": 1,
+      "targetSeconds": 120,
+      "hook": "木匣里到底装了什么，值得她指节发白",
+      "cliff": "Cole的右手从进店起就没离开过大衣口袋",
+      "beatsClaimed": [
+        "悬念钩"
+      ],
+      "scenes": [
+        {
+          "sceneId": "S02",
+          "lighting": "浓雾清晨",
+          "characters": [
+            "C01",
+            "C03",
+            "C04"
+          ],
+          "props": [
+            "P01"
+          ],
+          "flow": [
+            {
+              "action": "冷开场：一个年轻女人抱着Old Wooden Case，在雾里的石板街上跑，鞋底踏得积水直响，木匣搂得死紧。雾把她的背影吞掉。"
+            },
+            {
+              "action": "跑到头，雾里才露出店门，只剩三步能见。Silas把掸子靠在柜台边上，蹲在柜台吧嗒旱烟，梆子声闷得像隔了层棉絮。"
+            },
+            {
+              "speaker": "C03",
+              "line": "The shop opens at dawn. Mind the step, the stone is wet.",
+              "delivery": "扯着嗓子，不急不躁"
+            },
+            {
+              "action": "门槛尽头传来担子的响动，Pell挑着货担赶上来，嗓门比人先到。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Wait for Pell! Rushing through this fog, you lose half your breath.",
+              "delivery": "气喘吁吁，自来熟"
+            },
+            {
+              "action": "Pell挑着担子进店，Silas搭手帮他把担子卸进店里。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Pell, your rent is worth more than your talk.",
+              "delivery": "旱烟不离嘴"
+            },
+            {
+              "speaker": "C04",
+              "line": "Damn right. My living is worth more than my pride.",
+              "delivery": "拍着担子笑"
+            },
+            {
+              "action": "Mira最后一个踏上门槛。Old Wooden Case抱在怀里，指节因为用力而发白。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Heavy case? Set it on the counter. If it falls, I will not pick it up.",
+              "delivery": "眼皮都没抬"
+            },
+            {
+              "speaker": "C01",
+              "line": "No need. It stays with me.",
+              "delivery": "声音很轻，却没商量"
+            },
+            {
+              "action": "Silas看了她一眼，没说话。他收了门槛，掸柜台转身，店门缩回雾里。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Come in. Wipe your feet.",
+              "delivery": "掸子一点街"
+            }
+          ]
+        },
+        {
+          "sceneId": "S01",
+          "lighting": "晨雾",
+          "characters": [
+            "C01",
+            "C02",
+            "C03",
+            "C04"
+          ],
+          "props": [
+            "P01"
+          ],
+          "flow": [
+            {
+              "action": "店里坐着两个人。Pell的货担占了半条长凳，Cole靠着墙，右手揣在大衣口袋里没动过。"
+            },
+            {
+              "speaker": "C04",
+              "line": "First time in this shop, miss? I can always tell.",
+              "delivery": "自来熟地凑近"
+            },
+            {
+              "action": "Mira拣了离所有人最远的角落坐下，木匣搁在膝上，双臂环着。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Kin waiting in town, or a lodging house? Pell knows every door.",
+              "delivery": "追着问"
+            },
+            {
+              "speaker": "C01",
+              "line": "Just let me pass. No trouble, please.",
+              "delivery": "不抬眼"
+            },
+            {
+              "speaker": "C04",
+              "line": "Hey, no formality indoors. Give me the case, it rides steady on the shelf.",
+              "delivery": "笑着，手已经伸向木匣"
+            },
+            {
+              "action": "Mira一把按住箱盖，动作快得吓人。"
+            },
+            {
+              "action": "满店的闲谈声戛然而止。Pell的手停在半空，笑僵在脸上。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Rule in this shop: no asking where you are from, no touching luggage.",
+              "delivery": "从柜台传来，不紧不慢"
+            },
+            {
+              "speaker": "C04",
+              "line": "Yes, yes, Pell talks too much, too much.",
+              "delivery": "讪讪收手"
+            },
+            {
+              "action": "铺行街心，雾贴着水皮走。Pell东张西望，眼睛老往木匣上瞟。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Silas, this fog is wicked today. Will the delivery get through?",
+              "delivery": "没话找话"
+            },
+            {
+              "speaker": "C03",
+              "line": "Forty years in this shop. There is no order I have not filled.",
+              "delivery": "掸子声不停"
+            },
+            {
+              "speaker": "C04",
+              "line": "This gentleman is a stranger. Off to the county town too?",
+              "delivery": "转头找新话头"
+            },
+            {
+              "action": "Cole点了点头，眼睛却看着门外的雾，没接这个话头。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Fine. A shop full of mutes, and I am the only one with a mouth.",
+              "delivery": "自讨没趣"
+            },
+            {
+              "action": "Silas在柜台笑了一声，没回头。檐雨在门外一下一下，像谁在数着开市的时辰。"
+            },
+            {
+              "action": "Cole从头到尾没看这场热闹，可他口袋里的右手，攥紧了一下。"
+            },
+            {
+              "speaker": "C02",
+              "line": "This street will not be quiet tonight.",
+              "delivery": "低声，几乎自语"
+            },
+            {
+              "action": "汽笛在雾深处闷闷响了一声，没人接话。"
+            },
+            {
+              "speaker": "VO",
+              "line": "Nobody touches it. In the county town, it speaks for me.",
+              "delivery": "Mira的心声，冷"
+            },
+            {
+              "action": "雾从门框漫进来，木匣上的锁扣绿锈在昏光里一闪。店门的灯缩成一粒黄豆，灭了。"
+            }
+          ]
+        }
+      ],
+      "hookBeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "ep": 2,
+      "targetSeconds": 120,
+      "hook": "Cole为什么替一桩旧案说话",
+      "cliff": "Pell讲见闻时，指名道姓提了沈家",
+      "beatsClaimed": [],
+      "scenes": [
+        {
+          "sceneId": "S01",
+          "lighting": "晨雾",
+          "characters": [
+            "C01",
+            "C02",
+            "C04"
+          ],
+          "props": [
+            "P01"
+          ],
+          "flow": [
+            {
+              "action": "冷开场：店门猛一晃，Cole的右手在大衣口袋里攥紧了什么，眼睛始终盯着雾外。铺进了街心的雾档，Pell从货担里摸出一包炒豆，挨个让。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Try some? Roasted on East Street. You can smell it through the fog.",
+              "delivery": "殷勤"
+            },
+            {
+              "action": "Mira摇头。Cole像没听见。Pell自己嚼上了，越嚼话越多。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Good timing, all of you. The market is livelier than New Year.",
+              "delivery": "眉飞色舞"
+            },
+            {
+              "speaker": "C04",
+              "line": "Why? The yamen is reopening a ten-year-old case. The whole town is watching.",
+              "delivery": "压低声音卖关子"
+            },
+            {
+              "action": "他说着话，眼睛却直往Mira怀里的木匣看。"
+            },
+            {
+              "action": "Mira把木匣抱得更紧，头垂得更低。"
+            },
+            {
+              "speaker": "C04",
+              "line": "They say an innocent was killed. Now the victim kin want it overturned.",
+              "delivery": "咂着嘴"
+            },
+            {
+              "speaker": "C04",
+              "line": "The Shen family. Old town folk. Half of them gone, just like that.",
+              "delivery": "叹一声，眼却瞟着木匣"
+            },
+            {
+              "action": "沈字一出口，店里静了一瞬。Mira垂着头，肩膀绷紧了。"
+            },
+            {
+              "speaker": "C02",
+              "line": "That case? They charged the wrong man.",
+              "delivery": "突然开口"
+            },
+            {
+              "action": "满店静了。Pell嚼豆的嘴停在半空。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Oh? The gentleman knows the inside story?",
+              "delivery": "眯起眼"
+            },
+            {
+              "speaker": "C02",
+              "line": "I have read the files. The witness was tortured into a confession. The evidence does not match.",
+              "delivery": "语气平得像念书"
+            },
+            {
+              "speaker": "C04",
+              "line": "Files are the yamen business. What is your name, sir?",
+              "delivery": "笑里藏针"
+            },
+            {
+              "action": "Cole不答。右手在大衣口袋里，轻轻动了一下。"
+            },
+            {
+              "speaker": "C02",
+              "line": "The name does not matter. What matters is a wrong case is a wrong case.",
+              "delivery": "不接招"
+            },
+            {
+              "action": "Mira抬起头，第一次正眼看向这个沉默的男人。"
+            },
+            {
+              "speaker": "VO",
+              "line": "Who is he? Why does he speak for the Shen family?",
+              "delivery": "Mira的心声"
+            },
+            {
+              "speaker": "C04",
+              "line": "You are a Shen too, miss? You have not said a word since entering.",
+              "delivery": "冷不丁转向她"
+            },
+            {
+              "speaker": "C01",
+              "line": "On the road, every name is a passer-by.",
+              "delivery": "平静得过了头"
+            },
+            {
+              "speaker": "C04",
+              "line": "All right, all right. Pell asks too much.",
+              "delivery": "拍腿笑"
+            },
+            {
+              "action": "他笑着，身子却往Mira那边又挪了半条凳。"
+            },
+            {
+              "speaker": "C02",
+              "line": "Pell, your beans are spilling.",
+              "delivery": "淡淡地"
+            },
+            {
+              "action": "Pell低头去捡豆，挪过去的半条凳又缩了回来。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Wicked strange. Everyone in this shop is guarding everyone.",
+              "delivery": "捡着豆嘟囔"
+            },
+            {
+              "action": "掸子声从柜台传来，一下，又一下，稳得让人心慌。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Say something fair. Was that old case a miscarriage or not?",
+              "delivery": "不死心"
+            },
+            {
+              "action": "没人回答，只有掸子点进水里的闷响。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Fine, no use asking. Shop rule: no asking where you are from.",
+              "delivery": "自己接上"
+            },
+            {
+              "speaker": "C02",
+              "line": "And no asking where you are going.",
+              "delivery": "低声补了半句"
+            },
+            {
+              "action": "Cole说完这四个字，目光落回门外。雾里隐约有另一条铺的影子，一晃就没了。"
+            },
+            {
+              "speaker": "VO",
+              "line": "One guards a case, one knows the case. This shop is getting interesting.",
+              "delivery": "Pell的心声，算盘声"
+            },
+            {
+              "action": "Mira顺着他的目光看向雾里，什么都没看见，抱箱的手又紧了紧。"
+            }
+          ]
+        }
+      ],
+      "hookBeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "ep": 3,
+      "targetSeconds": 120,
+      "hook": "官府的砚台为什么在他身上",
+      "cliff": "巡查铺的汽笛越来越近，Silas却把铺往雾更深处撑",
+      "beatsClaimed": [
+        "身份揭破"
+      ],
+      "scenes": [
+        {
+          "sceneId": "S01",
+          "lighting": "晨雾",
+          "characters": [
+            "C01",
+            "C02",
+            "C03",
+            "C04"
+          ],
+          "props": [
+            "P01",
+            "P02"
+          ],
+          "flow": [
+            {
+              "action": "冷开场：一声汽笛从雾里剜出来，Cole的手猛地按住大衣口袋——那里鼓着一块方硬的轮廓。满店的人都直了背。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Listen. A patrol cart.",
+              "delivery": "竖起耳朵"
+            },
+            {
+              "speaker": "C03",
+              "line": "A patrol cart with official bells. Different sound. You can hear it.",
+              "delivery": "从柜台，声音没起伏"
+            },
+            {
+              "action": "Silas说着，掸子却往雾更深的地方点。店门一偏，离了主航道。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Silas, are we hiding? Nobody is packing iron in this shop.",
+              "delivery": "嗓门故意抬高"
+            },
+            {
+              "action": "店里一下没了声。Pell笑着，眼睛盯住了Cole的大衣口袋。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Sir, am I right? Searches are strict these days. Cannot explain, big trouble.",
+              "delivery": "步步紧逼"
+            },
+            {
+              "action": "满店的目光跟着聚过去。那只从进店就没露过面的右手，正揣在口袋里。"
+            },
+            {
+              "action": "Mira也在看。她自己抱着木匣，最懂被人盯着的滋味，可她还是看了。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Pell. Shop rule.",
+              "delivery": "声音沉了下来"
+            },
+            {
+              "speaker": "C04",
+              "line": "No asking where you are from. But nobody said no asking what is in your pockets. The bell is ringing.",
+              "delivery": "摊着手"
+            },
+            {
+              "action": "汽笛又是一声，近得能听出柜台破水的哗声。"
+            },
+            {
+              "speaker": "C02",
+              "line": "Good.",
+              "delivery": "很轻地笑了一下"
+            },
+            {
+              "action": "Cole站起身。右手从口袋里抽出来的那一瞬，半铺人屏住了呼吸。"
+            },
+            {
+              "action": "摊开的手心里没有枪。是一方旧砚，砚身乌沉，边角磕出了茬口。"
+            },
+            {
+              "speaker": "C04",
+              "line": "An inkstone? You are carrying an inkstone into a bookshop?",
+              "delivery": "愣住"
+            },
+            {
+              "speaker": "C02",
+              "line": "Returning it to its owner. Four words. Nothing more.",
+              "delivery": "把砚举到光下"
+            },
+            {
+              "action": "他把砚翻过来。砚底一方刻印，在昏光里露出笔画——官府的印。"
+            },
+            {
+              "speaker": "VO",
+              "line": "The yamen property, in the hands of a man who will not give his name.",
+              "delivery": "Pell的心声"
+            },
+            {
+              "speaker": "C01",
+              "line": "This inkstone. From the yamen hall?",
+              "delivery": "声音发紧"
+            },
+            {
+              "speaker": "C02",
+              "line": "You recognize it, miss?",
+              "delivery": "看她一眼"
+            },
+            {
+              "action": "Mira抱紧木匣别开脸，像是刚才那句话不是她问的。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Recognize it or not, what matters is what we tell the patrol.",
+              "delivery": "打圆场，眼神却亮了"
+            },
+            {
+              "speaker": "C03",
+              "line": "Tell them what? A shop of travellers, a lump of stone.",
+              "delivery": "掸子不停"
+            },
+            {
+              "action": "Silas把店门半掩，让雾漫进店堂。汽笛声从店后远去。"
+            },
+            {
+              "action": "满店人不约而同松了口气，又不约而同互相看了一眼——谁也没资格笑话谁。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Wicked. Fifteen years on this street, and the first time I pray for thicker fog.",
+              "delivery": "抹了把汗"
+            },
+            {
+              "speaker": "C02",
+              "line": "Thick fog makes for good travelling.",
+              "delivery": "收砚入袋"
+            },
+            {
+              "speaker": "C04",
+              "line": "That inkstone is worth silver. Are you not afraid of a light hand in this shop?",
+              "delivery": "贼心不死"
+            },
+            {
+              "speaker": "C02",
+              "line": "The value is not the stone. It is the seal on the underside.",
+              "delivery": "看都不看他"
+            },
+            {
+              "speaker": "C04",
+              "line": "Then be careful. Some folks collect the seal and the life together.",
+              "delivery": "嘿嘿一笑"
+            },
+            {
+              "action": "这话说完，店里又静了。Pell自己也觉出说过了头，讪讪去摸他的炒豆。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Before the door, we are all customers. Past the door, each to his own fate.",
+              "delivery": "慢悠悠，像说给全铺听"
+            },
+            {
+              "action": "Cole坐回墙边，右手又揣回口袋。只是这一次，没人再觉得那里藏着凶器。"
+            },
+            {
+              "speaker": "VO",
+              "line": "A yamen inkstone, the year of a wrongful case. Is he delivering something, or looking for someone?",
+              "delivery": "Mira的心声"
+            },
+            {
+              "action": "铺在雾里继续往前走，四下只剩水声。"
+            }
+          ]
+        }
+      ],
+      "hookBeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "ep": 4,
+      "targetSeconds": 120,
+      "hook": "旧账两个字为什么让她瞬间失态",
+      "cliff": "Silas在柜台咳了一声，像是提醒，又像是警告",
+      "beatsClaimed": [],
+      "scenes": [
+        {
+          "sceneId": "S01",
+          "lighting": "晨雾",
+          "characters": [
+            "C01",
+            "C02",
+            "C04"
+          ],
+          "props": [
+            "P01",
+            "P02"
+          ],
+          "flow": [
+            {
+              "action": "冷开场一闪：Mira抱箱的手臂猛地收紧，指节又白了一层。汽笛声擦着店后远去，雾里只剩水声，店里没有一个人放松下来。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Sir, Pell talks too much, but my eyes are not blind. That inkstone has a story.",
+              "delivery": "压低嗓门"
+            },
+            {
+              "action": "Cole沉默片刻。开口时，声音压得只有店内三个人听得见。"
+            },
+            {
+              "speaker": "C02",
+              "line": "Ten years ago the yamen ruled on a case. Ruled wrong.",
+              "delivery": "一字一顿"
+            },
+            {
+              "speaker": "C02",
+              "line": "The clerk who judged it took this inkstone. The case bent.",
+              "delivery": "手按着口袋"
+            },
+            {
+              "action": "Mira把木匣抱得更紧了。"
+            },
+            {
+              "speaker": "C02",
+              "line": "On his deathbed he asked me to return it. Someone has to finish a wrongful case, start to end.",
+              "delivery": "平静，却压着分量"
+            },
+            {
+              "speaker": "C04",
+              "line": "Return it? The yamen thing back to the yamen? That is walking into the net.",
+              "delivery": "咂舌"
+            },
+            {
+              "speaker": "C02",
+              "line": "The inkstone does not go back, the case does not turn.",
+              "delivery": "只有这一句"
+            },
+            {
+              "action": "旧账两个字第二次出口的时候，Mira的指节又掐白了。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Miss? Miss, you have gone pale.",
+              "delivery": "眼尖"
+            },
+            {
+              "speaker": "C01",
+              "line": "The back room is stuffy. I am fine.",
+              "delivery": "声音绷着"
+            },
+            {
+              "action": "她说没事，人却往角落的阴影里缩了缩，把木匣搂在身前。"
+            },
+            {
+              "action": "Pell看看她，又看看Cole，脸上的笑淡了下来。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Pell reads people every day. But some hearts, the more you read them, the less you can bear it.",
+              "delivery": "笑容淡了"
+            },
+            {
+              "speaker": "C02",
+              "line": "Then do not read them.",
+              "delivery": "接得很快"
+            },
+            {
+              "speaker": "C04",
+              "line": "Cannot help it, sir. The secrets in this shop weigh more than my whole load.",
+              "delivery": "摆手苦笑"
+            },
+            {
+              "action": "柜台传来一声咳。不重，却让店里三个人同时停了话头。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Hear that? Silas is warning us the fog has ears.",
+              "delivery": "压得更低"
+            },
+            {
+              "speaker": "C02",
+              "line": "Or a warning: do not say what cannot leave this room.",
+              "delivery": "摇头"
+            },
+            {
+              "action": "Mira在阴影里抬眼，飞快地看了Cole一眼，又垂下去。"
+            },
+            {
+              "speaker": "VO",
+              "line": "The case he speaks of, the year matches. But I cannot ask. One question and it all shows.",
+              "delivery": "Mira的心声"
+            },
+            {
+              "action": "Pell把货担往里挪了挪，给Mira让出半条凳的空，什么也没说。"
+            },
+            {
+              "action": "让完地方，他自己愣了一下，挠了挠头。"
+            },
+            {
+              "speaker": "C04",
+              "line": "This bench digs in. Pell is changing seats.",
+              "delivery": "给自己找补"
+            },
+            {
+              "action": "没人拆穿他。店门在雾里轻轻晃。"
+            },
+            {
+              "speaker": "C02",
+              "line": "The fog will not lift till noon. Before it does, each of you think your words through.",
+              "delivery": "望着门外"
+            },
+            {
+              "speaker": "C01",
+              "line": "You said it: the inkstone does not go back, the case does not turn.",
+              "delivery": "忽然开口"
+            },
+            {
+              "speaker": "C01",
+              "line": "What if someone already has the petition ready?",
+              "delivery": "轻得像自言自语"
+            },
+            {
+              "action": "Cole猛地转头，第一次正眼看她。"
+            },
+            {
+              "action": "两人对视了一眼，谁都没有再问。"
+            },
+            {
+              "speaker": "VO",
+              "line": "A petition? Good grief. Nobody in this shop is just passing through.",
+              "delivery": "Pell的心声"
+            }
+          ]
+        }
+      ],
+      "hookBeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "ep": 5,
+      "targetSeconds": 120,
+      "hook": "Silas怎么会知道她要投奔谁",
+      "cliff": "Pell听到沈姓接应四个字，笑容第一次挂不住",
+      "beatsClaimed": [
+        "反转"
+      ],
+      "scenes": [
+        {
+          "sceneId": "S03",
+          "lighting": "薄雾午前",
+          "characters": [
+            "C01",
+            "C03"
+          ],
+          "props": [
+            "P01"
+          ],
+          "flow": [
+            {
+              "action": "冷开场：撑了四十年掸子、从不开口问客的掌柜收住掸子，转头看向店门边的Mira，嘴唇动了。薄雾的午前，Stone Bridge第一次露出轮廓，像一道灰绿的堤。"
+            },
+            {
+              "action": "Mira不知何时到了店门边，抱着木匣，望着那道越来越近的屋檐线出神。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Miss, once we step out, where are you headed?",
+              "delivery": "身后，忽然"
+            },
+            {
+              "action": "四十年不问来路的掌柜，头一回开了口。Mira的背僵住了。"
+            },
+            {
+              "speaker": "C01",
+              "line": "Outside the North Gate. To kin.",
+              "delivery": "稳住声音"
+            },
+            {
+              "speaker": "C03",
+              "line": "Whose kin?",
+              "delivery": "掸子没停"
+            },
+            {
+              "speaker": "C01",
+              "line": "The Shen family.",
+              "delivery": "指节收紧"
+            },
+            {
+              "action": "Silas掸柜台的手没停，雾从店门口漫进来，街尾惊起两只鸟。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Outside the North Gate, there has been no Shen to meet anyone for years.",
+              "delivery": "声音很平"
+            },
+            {
+              "action": "Mira猛地回头。"
+            },
+            {
+              "speaker": "C01",
+              "line": "What did you say?",
+              "delivery": "声音变了"
+            },
+            {
+              "speaker": "C03",
+              "line": "Three years ago they were wiped out. Some fled, some died. Miss, you are going to an empty door.",
+              "delivery": "不看她"
+            },
+            {
+              "action": "风从街尾吹过来，她抱着木匣站在店门边，一动不动。"
+            },
+            {
+              "speaker": "C01",
+              "line": "How do you know whose kin I am? Who are you really?",
+              "delivery": "逼近一步"
+            },
+            {
+              "speaker": "C03",
+              "line": "I am just a shopkeeper. Forty years. Who have I not served?",
+              "delivery": "掸柜台，望着街口"
+            },
+            {
+              "action": "他顿了顿，掸子尖从水里提起来，滴着水。"
+            },
+            {
+              "speaker": "C03",
+              "line": "Many pass through. Few come back. Of those who came back, some spoke of the Shens.",
+              "delivery": "像在说别人的故事"
+            },
+            {
+              "action": "说完这句，Silas不再开口，一掸子一掸子，照旧撑铺。"
+            }
+          ]
+        },
+        {
+          "sceneId": "S01",
+          "lighting": "晨雾",
+          "characters": [
+            "C01",
+            "C04"
+          ],
+          "props": [
+            "P01"
+          ],
+          "flow": [
+            {
+              "action": "Mira抱着木匣回到店里，脚步发飘，在角落坐下。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Miss, drink some water. That pale does not look like the damp.",
+              "delivery": "递过水囊"
+            },
+            {
+              "speaker": "C01",
+              "line": "No need.",
+              "delivery": "机械地摇头"
+            },
+            {
+              "speaker": "C04",
+              "line": "That talk by the counter. Pell heard a few words through the shelves.",
+              "delivery": "收回水囊，状似无意"
+            },
+            {
+              "action": "Mira猛地抬头。Pell的笑还挂在脸上，手却停在了半空。"
+            },
+            {
+              "speaker": "C04",
+              "line": "A Shen, a meeting. Just those words.",
+              "delivery": "说得很慢"
+            },
+            {
+              "action": "说出这四个字，他脸上的笑挂不住了。"
+            },
+            {
+              "speaker": "C01",
+              "line": "You heard, Pell. What do you plan to do?",
+              "delivery": "盯着他"
+            },
+            {
+              "speaker": "C04",
+              "line": "Nothing. Pell just remembered I owe the Shens too.",
+              "delivery": "半晌，苦笑"
+            },
+            {
+              "action": "他说完就去理货担，理了半天，一件货也没理出来。"
+            },
+            {
+              "speaker": "C04",
+              "line": "When the Shens fell, I was one of the crowd watching.",
+              "delivery": "背对着她，忽然"
+            },
+            {
+              "speaker": "C04",
+              "line": "Watched. Said nothing. That is what I owe.",
+              "delivery": "声音哑了半度"
+            },
+            {
+              "speaker": "C01",
+              "line": "Those who spoke up, what became of them?",
+              "delivery": "轻声"
+            },
+            {
+              "speaker": "C04",
+              "line": "Nobody spoke up. Not one.",
+              "delivery": "半天才答"
+            },
+            {
+              "action": "店里静得能听见雾珠子从檐角滴下来的声音。"
+            },
+            {
+              "speaker": "VO",
+              "line": "The meeting is gone, the road is cut. But this case must reach the county town, whatever it takes.",
+              "delivery": "Mira的心声"
+            },
+            {
+              "speaker": "VO",
+              "line": "Not one voice in the whole town. So the petition goes by my own hand.",
+              "delivery": "Mira的心声，一字一钉"
+            },
+            {
+              "action": "门外的屋脊影子从店门滑过去，街灯越来越亮，雾越来越薄。"
+            }
+          ]
+        }
+      ],
+      "hookBeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "ep": 6,
+      "targetSeconds": 120,
+      "hook": "旧契和旧砚拼出的到底是谁的旧账",
+      "cliff": "Pell这个身份是真交底，还是又一层伪装",
+      "beatsClaimed": [
+        "收束"
+      ],
+      "scenes": [
+        {
+          "sceneId": "S01",
+          "lighting": "雾散近街",
+          "characters": [
+            "C01",
+            "C02",
+            "C03",
+            "C04"
+          ],
+          "props": [
+            "P01",
+            "P02"
+          ],
+          "flow": [
+            {
+              "action": "冷开场特写：木匣锁扣被一根拇指推开的一瞬。雾开始散了，店里第一次照进真正的天光，每个人脸上的影子都藏不住了。"
+            },
+            {
+              "speaker": "C03",
+              "line": "The door is ahead. One stick of incense to the street.",
+              "delivery": "从柜台"
+            },
+            {
+              "action": "Mira站起来。她把木匣放在地板正中，当着所有人，打开了锁扣。"
+            },
+            {
+              "action": "没有金银。一摞压得整整齐齐的旧契，旧契上头，一封小小的家书。"
+            },
+            {
+              "speaker": "C04",
+              "line": "A petition. Miss, you mean to overturn the case?",
+              "delivery": "倒吸一口气"
+            },
+            {
+              "speaker": "C01",
+              "line": "The Shen case, ten years ago. Witnesses and evidence, I have gathered them for ten years.",
+              "delivery": "声音不大，字字清楚"
+            },
+            {
+              "action": "Cole走过来，从大衣口袋里取出那方旧砚，轻轻放在旧契上面。"
+            },
+            {
+              "speaker": "C02",
+              "line": "The inkstone returns to the case. The evidence is complete.",
+              "delivery": "像落下一枚棋子"
+            },
+            {
+              "action": "砚底的刻印和旧契上的案号摆在一起，正好对上。"
+            },
+            {
+              "speaker": "C04",
+              "line": "And this is?",
+              "delivery": "指着家书，声音小了"
+            },
+            {
+              "speaker": "C01",
+              "line": "My father. The man who took the blame.",
+              "delivery": "平静得吓人"
+            },
+            {
+              "action": "店里没人再说话，只有水声从铺底流过。"
+            },
+            {
+              "speaker": "C01",
+              "line": "You knew who I was all along.",
+              "delivery": "看着Cole"
+            },
+            {
+              "speaker": "C02",
+              "line": "By mid-street I guessed. In the fog you cannot see a face, but you can see someone who will not let go for ten years.",
+              "delivery": "把话说开了"
+            },
+            {
+              "action": "Pell盯着那摞旧契看了很久，忽然长长叹了一口气。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Fine. Pell will lay his cards down too.",
+              "delivery": "把货担一放"
+            },
+            {
+              "speaker": "C04",
+              "line": "I work at the yamen. Records. I came out to watch this street.",
+              "delivery": "说得又快又狠"
+            },
+            {
+              "action": "满店一静。Silas的掸子声都停了半拍。"
+            },
+            {
+              "speaker": "C01",
+              "line": "Watching whom?",
+              "delivery": "后退半步"
+            },
+            {
+              "speaker": "C04",
+              "line": "Someone who might carry old-case evidence out. But after watching all the way, I changed my mind.",
+              "delivery": "苦笑"
+            },
+            {
+              "speaker": "C04",
+              "line": "The North Gate is closed to you. I will take you through the side gate. I know the records room.",
+              "delivery": "一拍胸口"
+            },
+            {
+              "speaker": "C03",
+              "line": "All decided? Then keep your words close. The street is crowded.",
+              "delivery": "忽然从柜台开口"
+            },
+            {
+              "action": "这是Silas在店里说的最后一句话。天光照在摊开的旧契上。"
+            },
+            {
+              "speaker": "VO",
+              "line": "A shop of disguises, and on the street, all fellow travellers.",
+              "delivery": "Cole的心声"
+            }
+          ]
+        },
+        {
+          "sceneId": "S02",
+          "characters": [
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "C05"
+          ],
+          "props": [
+            "P01"
+          ],
+          "flow": [
+            {
+              "action": "柜台边碰上店门的旧木，闷闷一声。街上的更夫挑着灯笼站在桥头，梆子别在腰里。"
+            },
+            {
+              "speaker": "C05",
+              "line": "Shop closing. The fog is lifting. Each to their own road.",
+              "delivery": "扬声报时"
+            },
+            {
+              "action": "更夫凑近了打量三人，灯笼抬了抬，又什么都没问地放下了。"
+            },
+            {
+              "speaker": "C05",
+              "line": "New guards at the town gate. Take the west alley, safer.",
+              "delivery": "压低声，像随口一提"
+            },
+            {
+              "speaker": "C04",
+              "line": "You know the ground, brother.",
+              "delivery": "笑着拱手"
+            },
+            {
+              "action": "Mira抱着重新合上的木匣，第一个踏上门槛。这一次，指节没有发白。"
+            },
+            {
+              "speaker": "C02",
+              "line": "Let us go. The petition is here, so is the road.",
+              "delivery": "在她身后"
+            },
+            {
+              "action": "Pell挑起货担跟上，走两步又回头，朝柜台拱了拱手。"
+            },
+            {
+              "speaker": "C04",
+              "line": "Silas, see you.",
+              "delivery": "难得正经"
+            },
+            {
+              "speaker": "C03",
+              "line": "In this shop we do not say see you. Need a hand, I am here.",
+              "delivery": "掸柜台调头，头也不回"
+            },
+            {
+              "action": "三个人的影子一前一后进了城门方向的路。更夫的灯笼在他们身后晃了晃，梆子敲了两下。"
+            },
+            {
+              "speaker": "C05",
+              "line": "What this shop carried, maybe not just parcels.",
+              "delivery": "望着背影，自语"
+            },
+            {
+              "action": "Silas把铺撑回街心。雾散后的The Crossing空空荡荡，只剩店门上一串湿脚印，朝着县城。"
+            }
+          ]
+        }
+      ],
+      "hookBeat": [
+        1,
+        1
+      ]
+    }
+  ]
+}

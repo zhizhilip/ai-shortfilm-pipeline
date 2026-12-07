@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "note": "storyboard 的默认参数与字段默认值。改这里等于改全管线的默认口径，schema.md、SKILL.md 与本章节必须同步。",
+  "aspectRatio": "16:9",
+  "promptLang": "en",
+  "params": {
+    "minCutSeconds": 3,
+    "maxCutSeconds": 8,
+    "maxSegmentSeconds": 30,
+    "maxCuts": 4,
+    "maxLineGapSeconds": 3,
+    "dialogueTolerance": 0.15,
+    "charsPerSecond": 4.5,
+    "actionSeconds": 2.5
+  },
+  "fields": {
+    "size": "medium",
+    "camera": "Static Shot",
+    "stability": "stable",
+    "lens": 35,
+    "cameraPosition": "eye-level",
+    "composition": "center-balanced",
+    "eyeline": "toward-other",
+    "focus": "both-sharp",
+    "lighting": "inherit-scene"
+  },
+  "notes": {
+    "charsPerSecond": "中文语速，台词写不严谨会被量出来；短剧往往要 3.5",
+    "actionSeconds": "没有台词的拍按 2.5 秒计",
+    "lighting": "inherit-scene = 随场景，不写镜的光影行"
+  }
+}

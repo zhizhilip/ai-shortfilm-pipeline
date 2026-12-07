@@ -1,0 +1,271 @@
+{
+  "source": "The Ledger",
+  "scenes": [
+    {
+      "id": "S01",
+      "name": "Back Room",
+      "primary": true,
+      "summary": "旧书铺的后堂兼仓库：两排顶到房梁的旧书架，一张当门板的柜台，墙上挂着算盘和旧账册。空间要小到人转身就碰肩，又要有足够的前后景层次给正反打留位置。所有秘密都在这里被逼出来，屋子本身要像个沉默的审讯室。",
+      "anchors": [
+        {
+          "name": "漏光的门板缝",
+          "desc": "后墙一块门板短了半寸，晨光从缝里漏进来，落在账册上"
+        },
+        {
+          "name": "磨白的柜台沿",
+          "desc": "柜台靠门一角被几十年手肘磨出浅色包浆，木纹发亮"
+        },
+        {
+          "name": "门楣铜铃",
+          "desc": "门楣上一只拳头大的旧铜铃，绿锈斑驳，拿麻绳系着"
+        }
+      ],
+      "lighting": [
+        {
+          "state": "晨雾",
+          "prompt": "dense white morning fog outside the awning, soft diffuse light with no shadows, cool grey palette, visibility beyond the counter edge fading to white"
+        },
+        {
+          "state": "雾散近街",
+          "prompt": "fog thinning to warm haze, low golden sunlight entering through the awning seam, long soft shadows across the benches, mood lifting"
+        }
+      ],
+      "image": {
+        "prompt": "Interior of an old wooden back room of a bookshop, Republican-era China, two tall worn bookshelf rows reaching the roof beam, a patched awning corner leaking a seam of light, a verdigris bronze bell hanging on the door lintel, morning fog beyond the doorframe, empty scene with no people",
+        "negativePrompt": "people, human figures, characters, crowds, silhouettes of people, plastic CG look, oversaturated colours, sterile showroom cleanliness, warped perspective, melted geometry, floating objects, text, watermark, signature",
+        "sheet": "Empty location plate, old bookshop back room at dawn, eye-level wide shot from the doorway, two tall bookshelf rows receding into the room, negative space 40%, 35mm lens; worn wooden floor, a patched awning corner leaking a seam of light, a verdigris bronze bell hanging on the door lintel, morning fog beyond the doorframe; soft diffused morning light, cold grey-white; muted natural grade; 4K, fine film grain, deliberately empty, no people, no hands, no characters, no text, no watermark.",
+        "tags": [
+          "environment sheet",
+          "weathered materials",
+          "shop back room interior"
+        ]
+      },
+      "usage": {
+        "episodes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "beats": [
+          "悬念钩",
+          "身份揭破",
+          "反转",
+          "收束"
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "name": "Bookshop Front",
+      "primary": true,
+      "summary": "开场与收尾的门面景：一间探进雾里的旧书铺，门前一条石板街，街尾消失在白雾里。它承担「进入故事」和「离开故事」两个仪式性时刻，构图要有明确的纵深引导——店门就是一条通往未知的走廊。",
+      "anchors": [
+        {
+          "name": "断裂的第三块石板",
+          "desc": "门槛外第三块石板断了一角，用碎砖垫着"
+        },
+        {
+          "name": "旧拴马桩",
+          "desc": "街边一只矮石桩，麻绳勒出深槽，顶面被磨得发亮"
+        },
+        {
+          "name": "挑灯木杆",
+          "desc": "门边一根歪斜的木杆，铁钩上挂一盏熄着的纸灯笼"
+        }
+      ],
+      "lighting": [
+        {
+          "state": "浓雾清晨",
+          "prompt": "thick white fog swallowing the far end of the door, flat shadowless light, wet plank surfaces with faint sheen, cold desaturated palette"
+        }
+      ],
+      "image": {
+        "prompt": "An old wooden shopfront door reaching into dense white fog, Republican-era southern Chinese market town streetside, a broken third stone slab patched with brick, an old hitching post with a rope-worn groove, a tilted lantern pole with an unlit paper lantern, wet flagstones, empty scene with no people",
+        "negativePrompt": "people, human figures, characters, crowds, silhouettes of people, plastic CG look, oversaturated colours, sterile showroom cleanliness, warped perspective, melted geometry, floating objects, text, watermark, signature",
+        "sheet": "Empty location plate, old wooden shopfront at dawn in thick fog, low wide shot from the street end, flagstones leading straight into white fog, negative space 40% in the fog ahead, 35mm lens; wet flagstone floor with the third slab from the threshold broken at one corner and patched with brick, a low hitching post worn shiny on top with a deep rope groove, a tilted wooden lantern pole midway with an unlit paper lantern on its iron hook; soft diffused pre-dawn light, cold grey-white, wet flagstones with a faint sheen, dense ground fog swallowing the far end; muted natural grade; 4K, fine film grain, deliberately empty, no people, no hands, no characters, no text, no watermark.",
+        "tags": [
+          "environment sheet",
+          "foggy streetside",
+          "wooden door"
+        ]
+      },
+      "usage": {
+        "episodes": [
+          1,
+          6
+        ],
+        "beats": [
+          "悬念钩",
+          "收束"
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "name": "Stone Bridge",
+      "primary": false,
+      "variantOf": "S02",
+      "changes": "店门同一机位换背板：街口方向替换成大片屋脊前景，去掉挑灯木杆，雾更薄、色温更暖，石板细节复用 S02 的资产",
+      "summary": "第 5 集反转戏的远景背板：铺子所在的这条街在雾里延伸，街尾一座旧石桥。它只需要「存在感」不需要细节——雾里一片模糊的屋脊剪影，暗示街外并不比铺子里更可靠。作为 S02 的变体生成，省一套环境资产。",
+      "anchors": [
+        {
+          "name": "雾中街灯",
+          "desc": "两盏街灯在雾里连成一条灰线，是画面唯一的轮廓"
+        },
+        {
+          "name": "半塌的旧屋架",
+          "desc": "街角露出一截朽烂的屋架，黑色，挂着蛛网"
+        },
+        {
+          "name": "桥面一线冷光",
+          "desc": "石桥面在薄雾下泛一条冷光，分开街面与桥洞"
+        }
+      ],
+      "lighting": [
+        {
+          "state": "薄雾午前",
+          "prompt": "thin warm haze, diffuse pale gold light, reed silhouettes soft-edged, mudflat sheen catching the brightest value in frame"
+        }
+      ],
+      "image": {
+        "prompt": "A desolate foggy street leading to a stone bridge, Republican-era southern Chinese market town, soft grey band of street lamps in thinning warm haze, a rotten wooden roof frame half-collapsed at the corner, cold glint on wet bridge stone, empty scene with no people",
+        "negativePrompt": "people, human figures, characters, crowds, silhouettes of people, plastic CG look, oversaturated colours, sterile showroom cleanliness, warped perspective, melted geometry, floating objects, text, watermark, signature",
+        "sheet": "Empty location plate, foggy street leading to a stone bridge at dawn, low wide shot from mid-street, the bridge half-lost in white fog, negative space 40%, 35mm lens; wet cobbles, two street lamps linked by a grey line of haze, a half-collapsed wooden roof frame at the corner, cold glint on wet bridge stone; soft diffused pre-dawn light, cold grey-white; muted natural grade; 4K, fine film grain, deliberately empty, no people, no hands, no characters, no text, no watermark.",
+        "tags": [
+          "environment sheet",
+          "reed marsh",
+          "foggy street"
+        ]
+      },
+      "usage": {
+        "episodes": [
+          5
+        ],
+        "beats": [
+          "反转"
+        ]
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "P01",
+      "name": "Old Wooden Case",
+      "scale": "手持级",
+      "summary": "全剧最强的悬念道具：Mira从第 1 集抱到第 6 集，谁碰翻谁的脸。观众要在六集里反复看到它的每个细节，最后开箱那一刻它就是主角——一致性崩了整部剧的底牌就穿帮。",
+      "anchors": [
+        {
+          "name": "绿锈锁扣",
+          "desc": "两只方形铜搭扣，绿锈从缝里渗出来，右边那只有一道新划痕"
+        },
+        {
+          "name": "磨白的边角",
+          "desc": "四个包角的牛皮磨得发白起毛，右下角最重"
+        },
+        {
+          "name": "提手缠布",
+          "desc": "皮质提手断过，用靛蓝土布缠了两圈，布头塞在内侧"
+        }
+      ],
+      "states": [
+        {
+          "state": "合上",
+          "prompt": "the suitcase closed and latched, resting upright, brass clasps fastened, worn leather surfaces catching soft light"
+        },
+        {
+          "state": "打开",
+          "prompt": "the suitcase lying open, lid at full angle, revealing a stack of folded petition papers and a small wooden memorial tablet inside, dark fabric lining creased"
+        }
+      ],
+      "relatedScenes": [
+        "S01"
+      ],
+      "carriedBy": [
+        "Mira"
+      ],
+      "image": {
+        "prompt": "A weathered Republican-era Chinese leather suitcase at handheld scale, worn brown cowhide with whitened corners, two square verdigris brass clasps, broken handle wrapped in indigo cloth, isolated on a pure white background, no people, no hands",
+        "negativePrompt": "people, human figures, characters, crowds, silhouettes of people, hands, fingers, plastic CG look, oversaturated colours, warped perspective, melted geometry, floating objects, text, watermark, signature",
+        "sheet": "Prop reference sheet on ONE 16:9 landscape canvas on a pure white background, panels separated by thin hairline rules. MAIN ZONE, top-left, about 72% of the canvas width and 70% of its height: the suitcase closed, three-quarter hero view at handheld scale — the canonical look of this prop. RIGHT COLUMN, stacked small panels: close-up detail studies of the verdigris brass clasps with the fresh scratch and the whitened worn corner. BOTTOM ROW beneath the main zone: the suitcase in its open state showing petition papers and the memorial tablet inside, a straight-on side profile, and a close-up of the indigo cloth-wrapped handle. Every panel shows the SAME suitcase — same wear, same scratches, same proportions. Absolutely no people and no hands anywhere. Pure white background in every panel for clean cut-out. Weathered, lived-in materials: chipped paint, water stains, patina on metal, worn wood grain, dust in corners and light shafts; fabric and paper props show creases and age; nothing looks factory-new. Atmospheric depth with haze or volumetric light where the space allows",
+        "tags": [
+          "prop sheet",
+          "leather suitcase",
+          "white background"
+        ]
+      },
+      "usage": {
+        "episodes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "beats": [
+          "悬念钩",
+          "收束"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "name": "Old Inkstone",
+      "scale": "手持级",
+      "summary": "第 3 集大爆点的实体：Cole口袋里的「硬东西」。掏出来之前它是威胁，掏出来之后它是旧账的钥匙——砚底的官府刻印是全剧最重要的一个特写镜头。",
+      "anchors": [
+        {
+          "name": "砚底官府刻印",
+          "desc": "底面阴刻两行小字官印，笔画里积着旧墨"
+        },
+        {
+          "name": "缺角",
+          "desc": "右上角磕掉指甲盖大小一块，断面颜色更深"
+        },
+        {
+          "name": "墨池月痕",
+          "desc": "墨池边缘磨出一圈月牙形浅痕，用了几十年的证据"
+        }
+      ],
+      "states": [
+        {
+          "state": "正面",
+          "prompt": "the inkstone face up, moon-shaped wear ring around the ink pool visible, chipped corner facing camera"
+        },
+        {
+          "state": "底面刻印",
+          "prompt": "the inkstone flipped bottom up, two lines of carved official seal characters filled with dried ink, raking light making the carving legible"
+        }
+      ],
+      "relatedScenes": [
+        "S01"
+      ],
+      "carriedBy": [
+        "Cole"
+      ],
+      "image": {
+        "prompt": "An old Chinese ink stone at handheld scale, dark grey duan stone with a chipped upper corner, moon-shaped wear ring around the ink pool, two lines of carved official seal characters on its underside, isolated on a pure white background, no people, no hands",
+        "negativePrompt": "people, human figures, characters, crowds, silhouettes of people, hands, fingers, plastic CG look, oversaturated colours, warped perspective, melted geometry, floating objects, text, watermark, signature",
+        "sheet": "Prop reference sheet on ONE 16:9 landscape canvas on a pure white background, panels separated by thin hairline rules. MAIN ZONE, top-left, about 72% of the canvas width and 70% of its height: the ink stone face up in three-quarter hero view at handheld scale — the canonical look of this prop. RIGHT COLUMN, stacked small panels: close-up detail studies of the chipped corner with its darker fracture face and the moon-shaped wear ring around the ink pool. BOTTOM ROW beneath the main zone: the inkstone flipped to show the carved official seal characters on the underside under raking light, a straight-on side profile showing its thickness, and a macro close-up of dried ink caught in the carved strokes. Every panel shows the SAME ink stone — same chip, same wear, same proportions. Absolutely no people and no hands anywhere. Pure white background in every panel for clean cut-out. Weathered, lived-in materials: chipped paint, water stains, patina on metal, worn wood grain, dust in corners and light shafts; fabric and paper props show creases and age; nothing looks factory-new. Atmospheric depth with haze or volumetric light where the space allows",
+        "tags": [
+          "prop sheet",
+          "ink stone",
+          "white background"
+        ]
+      },
+      "usage": {
+        "episodes": [
+          3,
+          4,
+          6
+        ],
+        "beats": [
+          "身份揭破"
+        ]
+      }
+    }
+  ]
+}

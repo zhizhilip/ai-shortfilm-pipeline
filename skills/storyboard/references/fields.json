@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "updated": "2026-12-02",
+  "note": "storyboard.json 的字段契约（机器可读版）。人读说明见 schema.md；别名与默认值见 defaults.json；平台输出模板见 platforms.json。生成逻辑暂不读本文件——它是参数与字段的唯一事实来源，脚本接入时按这里对账。",
+  "segment": {
+    "id": { "type": "string", "required": true, "pattern": "^E\\d{2}-\\d{2}$", "desc": "段号 E01-01，集号 + 两位连号；就是视频素材文件名" },
+    "ep": { "type": "int", "required": true, "desc": "集号（由 episodes[] 的 ep 带入）" },
+    "sceneIndex": { "type": "int", "required": true, "desc": "这一段在剧本该集的第几场（1 起）" },
+    "cuts": { "type": "cut[]", "required": true, "range": [1, 4], "desc": "段内分镜 1–4 个；镜间 HARD CUT，切换在同一次生成里完成" },
+    "h3Prompt": { "type": "string", "required": true, "desc": "一段一条 MAGI 视频提示词，结构见 magi-prompt.md" },
+    "blocking": { "type": "string", "required": true, "desc": "人物关系与构图逻辑：开场谁在左、谁在右、面朝哪、相距多远" },
+    "soundscape": { "type": "string", "required": false, "desc": "Seedance 音景（中文）；程序套 <>，字段里别自己写" },
+    "music": { "type": "string", "required": false, "desc": "Seedance 配乐（中文）；程序套（），没有就省略" },
+    "note": { "type": "string", "required": false, "desc": "备注" }
+  },
+  "cut": {
+    "beats": { "type": "[int, int]", "required": true, "desc": "认领该场第几拍到第几拍，按顺序、连续、无缝" },
+    "seconds": { "type": "number", "required": true, "range": [3, 8], "desc": "分镜时长；段 = 各镜相加，2–30 秒" },
+    "size": { "type": "enum", "required": true, "values": ["extreme-wide", "wide", "medium", "close", "extreme-close"], "desc": "景别；中文别名见 aliases.size" },
+    "camera": { "type": "enum", "required": true, "values": ["Static Shot", "Push In", "Pull Out", "Zoom In", "Zoom Out", "Pan Left", "Pan Right", "Truck Left", "Truck Right", "Tilt Up", "Tilt Down", "Pedestal Up", "Pedestal Down", "Arc Shot", "Tracking Shot", "Shake Slightly", "Shake Strongly", "POV", "Roll Clockwise", "Roll Counterclockwise"], "desc": "运镜官方词表；中文/口语别名见 aliases.camera" },
+    "characters": { "type": "string[]", "required": true, "desc": "画内人物 C 编号，⊆ 剧本该场人物；空镜给空数组；> maxOnScreen 必须带 note" },
+    "props": { "type": "string[]", "required": false, "desc": "画内道具 P 编号，⊆ 剧本该场道具" },
+    "outfit": { "type": "string", "required": false, "reserved": true, "desc": "【占位】这一镜的人物服装状态（上身/外套/受损/污渍等）。位置先建好，当前不强制、不校验。服装归 cast 设定图，这里只记与设定图不同的一次性状态。" },
+    "anchor": { "type": "string", "required": false, "desc": "这镜真正拍的是什么（一句话：人物此刻的意图/关系变化），报告里显示；不强制" },
+    "dialogue": { "type": "string", "required": false, "desc": "该镜台词原文（中文照中文、英文照英文，逐句一行）；写进 MAGI/Seedance 的引号台词用它，validate 用它对账" },
+    "shot": { "type": "string", "required": true, "desc": "镜头正文（中文）：运镜 → 主体动作表情 → 位置变化；通用身份，不写人名/代号/秒数/台词/图片引用" },
+    "lens": { "type": "string", "required": true, "desc": "焦距 + 景深" },
+    "cameraPosition": { "type": "string", "required": true, "desc": "机位：对着谁 + 什么角度" },
+    "composition": { "type": "string", "required": true, "desc": "构图法" },
+    "eyeline": { "type": "string", "required": true, "desc": "视线落点" },
+    "focus": { "type": "string", "required": true, "desc": "焦点锁定什么" },
+    "stability": { "type": "enum", "required": true, "values": ["stable", "slight-shake", "handheld"], "desc": "稳定性" },
+    "sfx": { "type": "string", "required": false, "desc": "本镜音效，段级音景之外" },
+    "lighting": { "type": "string", "required": false, "desc": "本镜特有光影，场景级之外" },
+    "note": { "type": "string", "required": false, "desc": "备注" }
+  },
+  "aliases": {
+    "size": { "大远景": "extreme-wide", "全景": "wide", "中景": "medium", "特写": "close", "大特写": "extreme-close" },
+    "camera": {
+      "固定": "Static Shot", "推": "Push In", "拉": "Pull Out", "推进": "Push In", "拉远": "Pull Out",
+      "变焦推": "Zoom In", "变焦拉": "Zoom Out", "左摇": "Pan Left", "右摇": "Pan Right",
+      "左移": "Truck Left", "右移": "Truck Right", "仰拍": "Tilt Up", "俯拍": "Tilt Down",
+      "升降": "Pedestal Up", "环绕": "Arc Shot", "跟拍": "Tracking Shot", "手持微晃": "Shake Slightly", "POV": "POV"
+    },
+    "stability": { "稳定": "stable", "微晃": "slight-shake", "手持": "handheld" },
+    "aspect": { "横": "16:9", "横屏": "16:9", "竖": "9:16", "竖屏": "9:16" },
+    "promptLang": { "中": "zh", "中文": "zh", "英": "en", "英文": "en" }
+  }
+}
